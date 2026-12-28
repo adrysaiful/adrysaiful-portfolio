@@ -682,6 +682,80 @@
     .arch-card:last-child { border-right: none; }
     .arch-card h4 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 400; line-height: 1.12; }
 
+    /* Complete 29-Project Editorial Index Ledger */
+    .ledger-wrap { margin-top: 3.25rem; }
+    .ledger-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .f-btn {
+      font-family: var(--font-meta);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--color-medium-lighten);
+      color: var(--color-medium);
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .f-btn:hover, .f-btn.active {
+      background: var(--color-on-main);
+      color: var(--color-main);
+      border-color: var(--color-on-main);
+    }
+    .ledger-list {
+      border-top: 1px solid var(--color-medium-lighten);
+    }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 34px 1.25fr 1.8fr 140px;
+      gap: 1rem;
+      align-items: baseline;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(137, 121, 106, 0.35);
+      transition: background-color 0.18s ease;
+    }
+    .ledger-row:hover { background-color: rgba(41, 37, 31, 0.035); }
+    .ledger-row.hidden { display: none; }
+    .lr-idx { font-family: var(--font-meta); font-size: 0.72rem; color: var(--color-medium); }
+    .lr-name { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.12; }
+    .lr-desc { font-family: var(--font-meta); font-size: 0.78rem; line-height: 1.45; color: var(--color-medium); }
+    .lr-tag { font-family: var(--font-meta); font-size: 0.7rem; text-transform: uppercase; text-align: right; color: var(--color-primary); font-weight: 700; }
+    @media (max-width: 860px) {
+      .ledger-row { grid-template-columns: 28px 1fr; gap: 0.35rem 0.75rem; }
+      .lr-desc, .lr-tag { grid-column: 2; text-align: left; }
+    }
+
+    /* Skills & Languages Matrix */
+    .skills-matrix {
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--color-medium-lighten);
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2.5rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.85rem; }
+    .skill-tag {
+      font-family: var(--font-meta);
+      font-size: 0.76rem;
+      padding: 0.28rem 0.6rem;
+      border: 1px solid var(--color-medium-lighten);
+      color: var(--color-on-main);
+    }
+    .skill-tag.top {
+      background: var(--color-on-main);
+      color: var(--color-main);
+      border-color: var(--color-on-main);
+    }
+    @media (max-width: 860px) { .skills-matrix { grid-template-columns: 1fr; } }
+
     /* ================= 04 · FEATURED BUILDS ================= */
     .builds-layout { display: grid; grid-template-columns: 220px 1fr; gap: 3rem; align-items: start; }
     .sticky-index {
@@ -1170,6 +1244,21 @@
         </article>
       </div>
 
+      <!-- Complete 29-Project LinkedIn Index Ledger -->
+      <div class="ledger-wrap reveal" data-observe>
+        <div class="ledger-top">
+          <div class="kicker" style="margin: 0;">Complete Index · All 29 Shipped Projects</div>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button class="f-btn active" data-filter="all">All (29)</button>
+            <button class="f-btn" data-filter="web">Web &amp; AI (9)</button>
+            <button class="f-btn" data-filter="mobile">Mobile (4)</button>
+            <button class="f-btn" data-filter="systems">Desktop &amp; C++ (11)</button>
+            <button class="f-btn" data-filter="data">Data &amp; SE (5)</button>
+          </div>
+        </div>
+        <div class="ledger-list" id="projectLedger"></div>
+      </div>
+
       <div class="sec-foot">
         <span>P. 3</span>
         <span>Selected Work</span>
@@ -1187,11 +1276,38 @@
 
       <div class="builds-layout">
         <aside class="sticky-index" aria-label="Featured builds index">
-          <a href="#build-litpod" class="active" data-scroll>— LitPod Android App</a>
+          <a href="#build-aurasy" class="active" data-scroll>— Aurasy Travel &amp; Tours</a>
+          <a href="#build-litpod" data-scroll>– LitPod Android App</a>
           <a href="#build-ailead" data-scroll>– AI Lead Responder</a>
         </aside>
 
         <div>
+          <!-- Featured #1: Aurasy Travel & Tours -->
+          <article id="build-aurasy" class="build-row">
+            <div class="reveal" data-observe>
+              <div class="lead-dateline">
+                <span>FEATURED #1 · NEXT.JS 16 · REACT 19 · VERCEL</span>
+                <span class="cat-pills"><span class="cat-pill">Live Production</span></span>
+              </div>
+              <h3 class="build-title">Aurasy Travel &amp; Tours</h3>
+              <p class="build-sub">Editorial travel agency platform built with Next.js 16, TypeScript &amp; Tailwind CSS 4.</p>
+              <p class="prose">
+                Designed and built for Aurasy Travel &amp; Tours Sdn Bhd (MOTAC KPK/LN 9336) with real destination photography, interactive package filtering, transparent tabular-nums RM pricing and booking calculator, Fullboard Halal assurance badges, and WCAG-AA accessible contrast across desktop and mobile.
+              </p>
+              <div class="btn-row">
+                <a href="https://aurasy-travel.vercel.app" target="_blank" rel="noopener" class="ed-btn magnetic">
+                  <span>Visit Live Site</span><span class="ic">↗</span>
+                </a>
+                <a href="https://github.com/adrysaiful/aurasy-travel" target="_blank" rel="noopener" class="ed-btn magnetic">
+                  <span>Source on GitHub</span><span class="ic">↗</span>
+                </a>
+              </div>
+            </div>
+            <div class="media-double curtain" data-observe data-parallax="16">
+              <img src="assets/aurasy_hero.png" alt="Aurasy Travel &amp; Tours Live Website" loading="lazy" />
+            </div>
+          </article>
+
           <article id="build-litpod" class="build-row">
             <div class="reveal" data-observe>
               <div class="lead-dateline">
@@ -1260,6 +1376,28 @@
 
       <article class="press-row reveal" data-observe>
         <div>
+          <h3 class="press-outlet">DNP Consult</h3>
+          <div class="lead-dateline"><span>SHAH ALAM · JUL – SEP 2025</span></div>
+          <div class="cat-pills" style="margin-left:0;">
+            <span class="cat-pill">Internship</span>
+            <span class="cat-pill">On-site</span>
+          </div>
+        </div>
+        <div>
+          <h4 class="press-headline">Web Developer Intern (Industrial Training)</h4>
+          <div class="news-cols">
+            <p>
+              Replaced DNP Consult Sdn Bhd's outdated, non-responsive Weebly site with a custom PHP, HTML5, CSS3, and JavaScript corporate website, improving mobile usability and cross-browser reliability across engineering portfolio pages (Bukit Raja, Chemara East, Kwasa, BIM).
+            </p>
+            <p>
+              Eliminated manual email-only job applications by shipping an online career portal with PDF/DOC/DOCX resume uploads, server-side sanitization, and automated PHPMailer (SMTP) routing straight to HR, plus Shinjiru domain transfer with the Head of BIM and IT Associate Director.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="press-row reveal" data-observe>
+        <div>
           <h3 class="press-outlet">UTeM FTMK</h3>
           <div class="lead-dateline"><span>MELAKA · 2023 – PRESENT</span></div>
           <div class="cat-pills" style="margin-left:0;">
@@ -1271,7 +1409,7 @@
           <h4 class="press-headline">From Diploma in Computer Science to Software Development (Hons)</h4>
           <div class="news-cols">
             <p>
-              Graduated with a Diploma in Computer Science (2023–2026) from Fakulti Teknologi Maklumat dan Komunikasi (FTMK), Universiti Teknikal Malaysia Melaka, earning the Bronze Award at the Showcase Projek Diploma Innovation Competition 2026 for JobGo.
+              Graduated with a Diploma in Computer Science (2023–2026) from Fakulti Teknologi Maklumat dan Komunikasi (FTMK), Universiti Teknikal Malaysia Melaka (Code Champion 2023, FTMK Game-Building Workshop 2023). Awarded the Bronze Award at Showcase Projek Diploma Innovation Competition 2026 for JobGo (supervised by Ts. Muhamad Syahrul Azhar Sani).
             </p>
             <p>
               Currently pursuing the Bachelor of Computer Science (Software Development) with Honours (2026–Present), shipping production web platforms, Kotlin &amp; Flutter mobile apps, Oracle PL/SQL databases, and formal 36-page Software Engineering SRS documentation.
@@ -1307,6 +1445,53 @@
           </a>
         </div>
       </article>
+
+      <!-- All 27 Technical Skills & Languages -->
+      <div class="skills-matrix reveal" data-observe>
+        <div>
+          <div class="kicker">Verified Technical Skills (27)</div>
+          <div class="skill-tags">
+            <span class="skill-tag top">Next.js</span>
+            <span class="skill-tag top">React.js</span>
+            <span class="skill-tag top">TypeScript</span>
+            <span class="skill-tag top">Node.js</span>
+            <span class="skill-tag top">Kotlin</span>
+            <span class="skill-tag top">PHP</span>
+            <span class="skill-tag top">Python</span>
+            <span class="skill-tag top">Flutter</span>
+            <span class="skill-tag">Tailwind CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">Responsive Web Design</span>
+            <span class="skill-tag">Android Development</span>
+            <span class="skill-tag">C++</span>
+            <span class="skill-tag">C#</span>
+            <span class="skill-tag">Unity</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">SQLite</span>
+            <span class="skill-tag">Oracle Database</span>
+            <span class="skill-tag">PL/SQL</span>
+            <span class="skill-tag">Microsoft SQL Server</span>
+            <span class="skill-tag">Machine Learning</span>
+            <span class="skill-tag">Data Analysis</span>
+            <span class="skill-tag">Microsoft Power BI</span>
+            <span class="skill-tag">Data Structures</span>
+            <span class="skill-tag">Software Engineering</span>
+          </div>
+        </div>
+        <div>
+          <div class="kicker">Languages (2)</div>
+          <p class="mono-copy" style="text-align:left; margin-bottom: 0.75rem;">
+            <strong>Malay</strong> — Native or bilingual proficiency<br/>
+            <strong>English</strong> — Full professional proficiency
+          </p>
+          <div class="kicker" style="margin-top: 1.5rem;">Honors &amp; Awards</div>
+          <p class="mono-copy" style="text-align:left; margin-bottom: 0;">
+            <strong>Bronze Award</strong> — Showcase Projek Diploma Innovation Competition 2026 (FTMK, UTeM · Jan 2026)
+          </p>
+        </div>
+      </div>
 
       <div class="sec-foot">
         <span>P. 14</span>
@@ -1650,6 +1835,60 @@
       });
     }, { rootMargin: '-35% 0px -50% 0px' });
     document.querySelectorAll('.build-row').forEach(el => idxObs.observe(el));
+
+    // 12. Complete 29-Project LinkedIn Ledger + Filter
+    const ALL_PROJECTS = [
+      { cat: 'web', name: 'Aurasy Travel & Tours Web Platform', tag: 'Next.js 16 · Live', desc: 'Responsive travel agency platform on Vercel with interactive filtering & RM pricing.', url: 'https://aurasy-travel.vercel.app' },
+      { cat: 'web', name: 'JobGo — Real-Time Job Marketplace (Bronze Award 2026)', tag: 'PHP · WebSockets', desc: 'Multi-role recruitment portal with 40/25/20/15 weighted matching, quality scoring & Ratchet chat.' },
+      { cat: 'web', name: 'DNP Consult Sdn Bhd Corporate Website', tag: 'PHP · PHPMailer', desc: 'Full corporate website rebuild, BIM portfolio galleries & automated HR resume portal.' },
+      { cat: 'web', name: 'AI Lead Responder — Scoring & CRM Kit', tag: 'Node.js · n8n', desc: 'Zero-dependency webhook engine, HOT/WARM/COLD AI scoring, embeddable widget & Apps Script.', url: 'https://github.com/adrysaiful/ai-lead-responder' },
+      { cat: 'web', name: 'Rantau UK — Malaysian Diaspora Network Portal', tag: 'HTML5 · Live', desc: 'Concept UK Malaysian diaspora community portal deployed on Vercel.', url: 'https://rantau-uk-web26-steel.vercel.app' },
+      { cat: 'web', name: 'FairShare — Group Expense Sharing Web App', tag: 'PHP · MySQL', desc: 'Splitwise-style group expense tracker with equal splits, balances & settlements.' },
+      { cat: 'web', name: 'BELIBALIK — Secondhand Marketplace Web App', tag: 'HTML/CSS/JS', desc: 'UTeM System Development Workshop preloved marketplace with listings, chat & payment.' },
+      { cat: 'web', name: 'Personal Online Portfolio Website', tag: 'HTML5 · CSS3', desc: 'Multi-page personal portfolio covering Home, Education, Skills, Portfolio & Contact.' },
+      { cat: 'web', name: 'GreenShoppers — Eco-Product Web Storefront', tag: 'HTML · CSS', desc: 'Multi-page static eco-product storefront with catalog, about & contact views.' },
+      { cat: 'mobile', name: 'LitPod — UTeM Smart Study Pod & Library App', tag: 'Kotlin · MVVM', desc: '5-screen Material 3 Android app with Room DB, WorkManager sync & Open Library API.', url: 'https://github.com/adrysaiful/litpod-android' },
+      { cat: 'mobile', name: 'FuelCalculator — Android Vehicle & Mileage Tracker', tag: 'Kotlin · Room DB', desc: 'Native Android mileage & fuel consumption tracker with Vehicle and MileageRecord entities.' },
+      { cat: 'mobile', name: 'Daily Water Intake Calculator', tag: 'Kotlin · Android', desc: '4-screen hydration calculator with onboarding, validation & tailored recommendations.' },
+      { cat: 'mobile', name: 'Flutter Database & Local Storage Apps', tag: 'Flutter · MySQL', desc: 'Cross-platform Flutter apps with remote MySQL HTTP CRUD, SQLite & SharedPreferences.' },
+      { cat: 'systems', name: 'MatchaMatchalahCafe — Desktop Cafe POS', tag: 'C# · SQL Server', desc: 'Event-driven C# WinForms cafe ordering, feedback & admin management desktop system.' },
+      { cat: 'systems', name: 'C# WinForms Menu POS & Reservation Apps', tag: 'C# · .NET', desc: 'Multi-form restaurant menu/checkout flow and reservation form with dynamic validation.' },
+      { cat: 'systems', name: 'C# Utility Suite (BMI, Currency & Character Counter)', tag: 'C# · .NET', desc: 'Visual Studio C# suite: BMI Calculator, Currency Converter, Character Counter & Fibonacci.' },
+      { cat: 'systems', name: 'Algorithm Analysis Suite & Interactive Visualizer', tag: 'C++17 · SVG', desc: 'Prim’s, Kruskal’s (Union-Find), Coin Change & Fibonacci benchmarks with SVG visualizer.', url: 'https://github.com/adrysaiful/algo-analysis-visualizer' },
+      { cat: 'systems', name: 'Streetwear Shop Inventory System', tag: 'C++ · DSA', desc: 'Linked list, stack undo-delete, shipment queue, hash table O(1) lookup & file persistence.' },
+      { cat: 'systems', name: 'PrintR — Print Shop Order Management System', tag: 'C++', desc: 'Console order manager with file persistence, 10% bulk discount, search & formatted receipts.' },
+      { cat: 'systems', name: 'Bus Ticketing System (Team Leader)', tag: 'C++', desc: 'Led C++ team build for bus seat booking, cancellation & automated fare calculations.' },
+      { cat: 'systems', name: 'ATM Banking System', tag: 'C++ · OOP', desc: 'Banking simulation supporting deposits, withdrawals & balance inquiries with validation.' },
+      { cat: 'systems', name: 'FitZone Gym Pods — Session Billing System', tag: 'C++', desc: 'Gym pod rental fee calculator across Cardio/Weight/Spin pods with 15% duration discounts.' },
+      { cat: 'systems', name: 'C++ Structured Data Mini-Apps', tag: 'C++17', desc: 'Playlist manager, score leaderboard tracker & pixel utilities using structs and file I/O.' },
+      { cat: 'systems', name: 'Video Store Management Database', tag: 'Oracle PL/SQL', desc: 'Relational schema, PL/SQL procedures, triggers & exception handling in Oracle Database.' },
+      { cat: 'data', name: 'Tesla Sales Revenue Prediction — Capstone (Leader)', tag: 'Python · ML', desc: 'Data Science capstone analysing Kaggle Tesla sales data through EDA, modelling & evaluation.' },
+      { cat: 'data', name: 'Automated Cat Breed Classification System', tag: 'Applied AI', desc: 'Image classification system using Google Teachable Machine to identify visually similar breeds.' },
+      { cat: 'data', name: 'University Event Management System (UEMS) SRS', tag: 'SE · 36p SRS', desc: 'Full Software Engineering lifecycle: 36-page SRS, project planning & testing/cost estimation.' },
+      { cat: 'data', name: 'AI Personal Finance & Budget Advisory SDD', tag: 'SE · SDD', desc: 'Software Design Document covering architecture, components, data structures & UI design.' },
+      { cat: 'data', name: 'Basic Cryptography Assignment', tag: 'Security', desc: 'Classical encryption and decryption cryptography analysis for DITS 2413 Computer Security.' }
+    ];
+
+    const ledgerEl = document.getElementById('projectLedger');
+    ledgerEl.innerHTML = ALL_PROJECTS.map((p, i) => `
+      <div class="ledger-row" data-cat="${p.cat}">
+        <span class="lr-idx">${String(i + 1).padStart(2, '0')}</span>
+        <span class="lr-name">${p.url ? `<a href="${p.url}" target="_blank" rel="noopener">${p.name} ↗</a>` : p.name}</span>
+        <span class="lr-desc">${p.desc}</span>
+        <span class="lr-tag">${p.tag}</span>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('.f-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        ledgerEl.querySelectorAll('.ledger-row').forEach(row => {
+          row.classList.toggle('hidden', f !== 'all' && row.dataset.cat !== f);
+        });
+      });
+    });
   </script>
 </body>
 </html>
