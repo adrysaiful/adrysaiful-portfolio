@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adry Saiful Adam — Full-Stack Web, Mobile &amp; AI Automation</title>
+  <meta name="description" content="Adry Saiful Adam — UTeM Software Development (Hons) student &amp; Bronze Award 2026 winner building fast Next.js web apps, native Kotlin/Flutter mobile apps, and AI lead automations." />
+  <meta property="og:title" content="Adry Saiful Adam — Software Engineer &amp; Builder" />
+  <meta property="og:description" content="Full-Stack Web, Native Mobile &amp; AI Automation. Bronze Award 2026 · DNP Consult Intern · 29 Projects Shipped." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #060b16;
+      --bg-elev: #0c1629;
+      --card: rgba(15, 23, 42, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --ink: #f8fafc;
+      --ink-body: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background:
+        radial-gradient(760px 440px at 85% 0%, rgba(56, 189, 248, 0.12), transparent 65%),
+        radial-gradient(560px 380px at 10% 35%, rgba(99, 102, 241, 0.09), transparent 65%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 11, 22, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--ink-muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      padding: 8px 15px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: #e0f2fe;
+      font-weight: 600;
+      font-size: 13px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .nav-cta:hover { background: rgba(56, 189, 248, 0.22); transform: translateY(-1px); }
+
+    /* Hero */
+    .hero { padding: 84px 0 64px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: #7dd3fc;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      line-height: 1.07;
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--ink-body);
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary { background: #38bdf8; color: #04101f; }
+    .btn-primary:hover { background: #7dd3fc; transform: translateY(-1px); }
+    .btn-ghost { background: var(--card); border: 1px solid var(--border); color: var(--ink); }
+    .btn-ghost:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .avatar-card {
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 1;
+      margin-left: auto;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .avatar-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+    .stat-k { font-size: 24px; font-weight: 700; color: var(--ink); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+    .stat-v { font-size: 13px; color: var(--ink-muted); }
+
+    /* Sections */
+    section { padding: 72px 0; border-top: 1px solid var(--border); }
+    .section-head { margin-bottom: 36px; }
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h2 { font-size: clamp(26px, 3.2vw, 34px); font-weight: 700; letter-spacing: -0.025em; }
+    .section-desc { color: var(--ink-muted); margin-top: 8px; max-width: 640px; }
+
+    /* Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .card-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+    .card h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .card p { font-size: 15px; color: var(--ink-body); margin-bottom: 16px; }
+    .card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+    .card li { font-size: 14px; color: var(--ink-body); padding-left: 16px; position: relative; }
+    .card li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+    .media-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+    .media-pair img, .media-single img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .media-single { margin: 14px 0 18px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #7dd3fc;
+      margin-top: 16px;
+    }
+    .card-link:hover { color: #bae6fd; text-decoration: underline; }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 18px; }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 26px;
+    }
+    .tl-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: #7dd3fc;
+      padding-top: 3px;
+    }
+    .tl-item h3 { font-size: 18px; margin-bottom: 4px; }
+    .tl-org { font-size: 14px; color: var(--ink-muted); margin-bottom: 10px; }
+    .tl-item p { font-size: 14.5px; color: var(--ink-body); }
+
+    /* Certs */
+    .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+    .cert {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .cert-title { font-size: 14.5px; font-weight: 600; margin-bottom: 4px; }
+    .cert-meta { font-size: 12.5px; color: var(--ink-muted); font-family: ui-monospace, monospace; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 56px 0 64px;
+      background: rgba(12, 22, 41, 0.45);
+    }
+    .footer-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .footer-note { font-size: 13px; color: var(--ink-muted); margin-top: 28px; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-2, .tl-item { grid-template-columns: 1fr; }
+      .avatar-card { margin: 0; max-width: 200px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .cert-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo"><span class="logo-dot"></span>Adry Saiful Adam</a>
+      <nav class="nav-links">
+        <a href="#work">Proof of Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#certs">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="/proof-of-work.pdf" target="_blank" rel="noopener" class="nav-cta">Proof Deck PDF ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top: none;">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">UTeM Software Development (Hons) &nbsp;·&nbsp; Bronze Award 2026</div>
+            <h1>I ship real software people actually use.</h1>
+            <p class="hero-sub">
+              Too many student portfolios are full of half-finished clones. I build fast Next.js web apps, native Kotlin &amp; Flutter mobile apps, PHP/MySQL platforms, and zero-dependency AI lead automations.
+            </p>
+            <div class="cta-row">
+              <a href="/proof-of-work.pdf" target="_blank" rel="noopener" class="btn btn-primary">View Proof of Work Deck (PDF)</a>
+              <a href="https://linkedin.com/in/adrysaiful" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+              <a href="https://github.com/adrysaiful" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+            </div>
+          </div>
+          <div class="avatar-card">
+            <img src="assets/pfp.jpg" alt="Adry Saiful Adam" />
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-k">Bronze Award</div>
+            <div class="stat-v">UTeM Diploma Innovation 2026 (JobGo)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">DNP Consult</div>
+            <div class="stat-v">Corporate Website &amp; HR Portal Rebuild</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">29 Projects</div>
+            <div class="stat-v">Web, Mobile, AI, Desktop &amp; Data</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">6 DataCamp</div>
+            <div class="stat-v">Python, ML &amp; Power BI Certifications</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">Selected Proof of Work</div>
+          <h2>Shipped Systems &amp; Live Builds</h2>
+          <p class="section-desc">Real production sites, award-winning university systems, and automation workflows built end to end.</p>
+        </div>
+
+        <div class="grid-2">
+          <!-- DNP Consult -->
+          <article class="card">
+            <div>
+              <div class="card-tag">INDUSTRY INTERNSHIP · JUL – SEP 2025</div>
+              <h3>DNP Consult Sdn Bhd — Corporate Site &amp; HR Portal</h3>
+              <p>Replaced an outdated, non-responsive Weebly site and manual email-only job application flow for a civil &amp; structural engineering consultancy in Shah Alam.</p>
+              <ul>
+                <li>Rebuilt the full multi-page corporate website in custom PHP, HTML5, CSS3, and JavaScript.</li>
+                <li>Built an online career portal with PDF/DOC/DOCX resume uploads, server-side sanitization, and automated PHPMailer (SMTP) routing to HR.</li>
+                <li>Shipped dedicated BIM &amp; engineering project galleries (Bukit Raja, Chemara East, Kwasa) and handled Shinjiru domain transfer.</li>
+              </ul>
+            </div>
+            <div class="pills">
+              <span class="pill">PHP</span><span class="pill">PHPMailer</span><span class="pill">HTML/CSS/JS</span><span class="pill">XAMPP</span>
+            </div>
+          </article>
+
+          <!-- JobGo -->
+          <article class="card">
+            <div>
+              <div class="card-tag">BRONZE AWARD · UTeM DIPLOMA INNOVATION 2026</div>
+              <h3>JobGo — Real-Time Job Marketplace &amp; Smart Matching</h3>
+              <p>Diploma Final Year Project at FTMK, UTeM: a multi-role job portal connecting Malaysia's job seekers and employers across gig, part-time, and full-time roles.</p>
+              <ul>
+                <li>Weighted Job Matching Engine scoring skills (40%), salary (25%), location (20%), and experience (15%).</li>
+                <li>Automated Application Quality Scoring badges (Green/Yellow/Red) + monthly analytics dashboards.</li>
+                <li>Real-time chat server powered by Ratchet WebSockets (<code>cboden/ratchet</code>), notifications, and user reviews.</li>
+              </ul>
+            </div>
+            <div class="pills">
+              <span class="pill">PHP</span><span class="pill">MySQL</span><span class="pill">Ratchet WebSockets</span><span class="pill">JavaScript</span>
+            </div>
+          </article>
+
+          <!-- LitPod -->
+          <article class="card">
+            <div>
+              <div class="card-tag">NATIVE ANDROID · BITP 3453</div>
+              <h3>LitPod — Smart Study Pod &amp; Open Library App</h3>
+              <p>5-screen native Kotlin Material 3 Android app with Light &amp; Dark reading themes, Room DB double-booking prevention, Open Library REST API with offline fallback, and WorkManager background sync.</p>
+              <div class="media-pair">
+                <img src="assets/litpod_light.png" alt="LitPod Light Mode Dashboard" loading="lazy" />
+                <img src="assets/litpod_dark.png" alt="LitPod Dark Mode Dashboard" loading="lazy" />
+              </div>
+            </div>
+            <div class="pills">
+              <span class="pill">Kotlin</span><span class="pill">Material 3</span><span class="pill">MVVM</span><span class="pill">Room DB</span><span class="pill">WorkManager</span><span class="pill">Retrofit 2</span>
+            </div>
+          </article>
+
+          <!-- AI Lead Responder -->
+          <article class="card">
+            <div>
+              <div class="card-tag">AI WORKFLOW AUTOMATION · $0-START KIT</div>
+              <h3>AI Lead Responder — Scoring &amp; Follow-Up Kit</h3>
+              <p>Zero-dependency Node.js webhook engine and CRM dashboard that scores inbound leads (HOT/WARM/COLD), filters spam, and drafts personalized SMS/email replies via Gemini, Groq, Ollama, OpenAI, or Anthropic.</p>
+              <div class="media-single">
+                <img src="assets/ai_lead.jpg" alt="AI Lead Responder Overview" loading="lazy" />
+              </div>
+              <ul>
+                <li>Includes a 1-line embeddable website quote widget, importable n8n workflow, and $0-forever Google Apps Script.</li>
+              </ul>
+            </div>
+            <div class="pills">
+              <span class="pill">Node.js</span><span class="pill">Webhooks</span><span class="pill">n8n</span><span class="pill">Google Apps Script</span><span class="pill">Gemini API</span>
+            </div>
+          </article>
+
+          <!-- Aurasy Travel -->
+          <article class="card">
+            <div>
+              <div class="card-tag">LIVE ON VERCEL · NEXT.JS 16</div>
+              <h3>Aurasy Travel &amp; Tours — Web Platform</h3>
+              <p>Responsive editorial travel agency web platform built with Next.js 16, React 19, TypeScript, and Tailwind CSS 4. Features interactive tour filtering, transparent RM pricing calculator, and WCAG-AA accessible UI.</p>
+            </div>
+            <div>
+              <div class="pills">
+                <span class="pill">Next.js 16</span><span class="pill">React 19</span><span class="pill">TypeScript</span><span class="pill">Tailwind CSS 4</span><span class="pill">Vercel</span>
+              </div>
+              <a href="https://aurasy-travel.vercel.app" target="_blank" rel="noopener" class="card-link">Visit Live Site ↗</a>
+            </div>
+          </article>
+
+          <!-- Rantau UK + FairShare -->
+          <article class="card">
+            <div>
+              <div class="card-tag">LIVE WEB &amp; FULL-STACK BUILDS</div>
+              <h3>Rantau UK Portal &amp; FairShare Expense Splitter</h3>
+              <p><strong>Rantau UK:</strong> Concept Malaysian diaspora community portal deployed on Vercel with dark/light theming and custom typography.</p>
+              <p><strong>FairShare:</strong> Splitwise-style group expense sharing web app built with PHP &amp; MySQL with automatic per-group balance calculations and settlements.</p>
+            </div>
+            <div>
+              <div class="pills">
+                <span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">JavaScript</span><span class="pill">PHP</span><span class="pill">MySQL</span>
+              </div>
+              <a href="https://rantau-uk-web26-steel.vercel.app" target="_blank" rel="noopener" class="card-link">Visit Rantau UK Live ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">Background</div>
+          <h2>Experience &amp; Education</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">2026 – PRESENT</div>
+            <div>
+              <h3>Bachelor of Computer Science (Software Development) with Honours</h3>
+              <div class="tl-org">Universiti Teknikal Malaysia Melaka (UTeM) · FTMK</div>
+              <p>Focusing on software engineering, mobile application development (Kotlin &amp; Flutter), algorithms, and full-stack web systems.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">JUL 2025 – SEP 2025</div>
+            <div>
+              <h3>Web Developer Intern (Industrial Training)</h3>
+              <div class="tl-org">DNP Consult Sdn Bhd · Shah Alam, Selangor</div>
+              <p>Rebuilt the firm's corporate website in PHP/HTML/CSS/JS, automated HR resume submissions via PHPMailer SMTP, built BIM portfolio pages, and supported Shinjiru domain transfer.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2023 – 2026</div>
+            <div>
+              <h3>Diploma in Computer Science (Graduated)</h3>
+              <div class="tl-org">Universiti Teknikal Malaysia Melaka (UTeM) · FTMK</div>
+              <p>Awarded Bronze Award at Showcase Projek Diploma Innovation Competition 2026 (JobGo). Participated in Code Champion 2023 and FTMK Game-Building Workshop 2023.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certs">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">Verified Credentials</div>
+          <h2>DataCamp Certifications &amp; Core Stack</h2>
+        </div>
+        <div class="pills">
+          <span class="pill">Next.js</span><span class="pill">React.js</span><span class="pill">TypeScript</span><span class="pill">Node.js</span>
+          <span class="pill">Kotlin</span><span class="pill">Android (MVVM/Room)</span><span class="pill">Flutter</span><span class="pill">PHP</span>
+          <span class="pill">Python</span><span class="pill">C++</span><span class="pill">C# (.NET)</span><span class="pill">MySQL</span>
+          <span class="pill">Oracle PL/SQL</span><span class="pill">SQL Server</span><span class="pill">Power BI</span><span class="pill">Tailwind CSS</span>
+        </div>
+        <div class="cert-grid">
+          <div class="cert"><div class="cert-title">Cleaning Data in Python</div><div class="cert-meta">DataCamp · Nov 2025 · #44204731</div></div>
+          <div class="cert"><div class="cert-title">Exploratory Data Analysis in Python</div><div class="cert-meta">DataCamp · Nov 2025 · #44210241</div></div>
+          <div class="cert"><div class="cert-title">Understanding Machine Learning</div><div class="cert-meta">DataCamp · Nov 2025 · #44775038</div></div>
+          <div class="cert"><div class="cert-title">Preprocessing for Machine Learning in Python</div><div class="cert-meta">DataCamp · Nov 2025 · #44775090</div></div>
+          <div class="cert"><div class="cert-title">End-to-End Machine Learning</div><div class="cert-meta">DataCamp · Dec 2025 · #44902757</div></div>
+          <div class="cert"><div class="cert-title">Introduction to Power BI</div><div class="cert-meta">DataCamp · Dec 2025 · #45030223</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-box">
+        <div>
+          <h2>Let's build something real.</h2>
+          <p class="section-desc" style="margin-top: 6px;">Open to software engineering internships, freelance web/AI automation builds, and product collaborations.</p>
+        </div>
+        <div class="cta-row">
+          <a href="https://linkedin.com/in/adrysaiful" target="_blank" rel="noopener" class="btn btn-primary">Message on LinkedIn ↗</a>
+          <a href="https://github.com/adrysaiful" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+          <a href="mailto:adrysaiful123@gmail.com" class="btn btn-ghost">Email Me</a>
+        </div>
+      </div>
+      <div class="footer-note">Adry Saiful Adam Bin Abby Saifuzzam · Malaysia · Built &amp; deployed on Vercel.</div>
+    </div>
+  </footer>
+</body>
+</html>
