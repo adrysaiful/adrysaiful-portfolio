@@ -28,6 +28,8 @@
       --max-w: 86rem;
       --header-h: 3.375rem;
       --ease: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+      --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
     }
 
     html.dark {
@@ -43,14 +45,13 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--color-main); color: var(--color-on-main); }
+    html { background: var(--color-on-main); color: var(--color-on-main); }
     body {
-      background: var(--color-main);
+      background: var(--color-on-main);
       color: var(--color-on-main);
       font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.28s ease, color 0.28s ease;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
@@ -61,6 +62,56 @@
       margin: 0 auto;
       padding-inline: var(--frame-pad);
     }
+
+    /* Sticky back-page sheet wrapper */
+    .page-sheet {
+      position: relative;
+      z-index: 2;
+      background: var(--color-main);
+      transition: background-color 0.28s ease, color 0.28s ease;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+    }
+
+    /* ================= READING PROGRESS HAIRLINE ================= */
+    #readProgress {
+      position: fixed;
+      top: calc(var(--header-h) - 2px);
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--color-primary);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 65;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* ================= EDITORIAL INK CURSOR ================= */
+    #inkCursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--color-on-main);
+      border: 1.5px solid var(--color-on-main);
+      pointer-events: none;
+      z-index: 200;
+      opacity: 0;
+      will-change: transform;
+      transition: width 0.22s var(--ease-out-expo), height 0.22s var(--ease-out-expo), background-color 0.2s ease, border-color 0.2s ease, opacity 0.25s ease;
+    }
+    #inkCursor.visible { opacity: 0.85; }
+    #inkCursor.hovering {
+      width: 34px;
+      height: 34px;
+      background: rgba(200, 127, 77, 0.14);
+      border-color: var(--color-primary);
+      opacity: 1;
+    }
+    @media (hover: none), (pointer: coarse) { #inkCursor { display: none !important; } }
 
     /* ================= PRELOADER CURTAIN ================= */
     #preloader {
@@ -74,9 +125,10 @@
       align-items: center;
       justify-content: center;
       gap: 0.75rem;
-      transition: transform 0.7s var(--ease), visibility 0.7s;
+      will-change: transform;
+      transition: transform 0.78s var(--ease-curtain), visibility 0.78s;
     }
-    #preloader.gone { transform: translateY(-100%); visibility: hidden; pointer-events: none; }
+    #preloader.gone { transform: translate3d(0, -100%, 0); visibility: hidden; pointer-events: none; }
     .pre-meta { font-family: var(--font-meta); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
     .pre-title { font-family: var(--font-display); font-size: clamp(3rem, 11vw, 9rem); line-height: 0.85; text-transform: uppercase; }
 
@@ -131,20 +183,21 @@
       color: var(--color-on-main);
       position: relative;
       overflow: hidden;
-      transition: color 0.22s var(--ease), border-color 0.22s var(--ease);
+      will-change: transform;
+      transition: color 0.22s var(--ease), border-color 0.22s var(--ease), transform 0.28s var(--ease-out-expo);
     }
     .sq-btn::before {
       content: "";
       position: absolute;
       inset: 0;
       background: var(--color-primary);
-      transform: translateY(101%);
+      transform: translate3d(0, 102%, 0);
       transition: transform 0.24s var(--ease);
       z-index: 0;
     }
-    .sq-btn:hover::before { transform: translateY(0); }
+    .sq-btn:hover::before { transform: translate3d(0, 0, 0); }
     .sq-btn:hover { color: #f0e8dd; border-color: var(--color-primary); }
-    .sq-btn > * { position: relative; z-index: 1; }
+    .sq-btn > span, .sq-btn > svg { position: relative; z-index: 1; }
 
     /* ================= SUPPLEMENT MENU DRAWER ================= */
     #menuScrim {
@@ -171,12 +224,13 @@
       border: 3px double var(--color-on-neutral);
       box-shadow: 0 1.5rem 3rem -1rem rgba(0, 0, 0, 0.45);
       padding: 1.5rem 1.75rem;
-      transform: translateY(-16px) scale(0.98);
+      transform: translate3d(0, -16px, 0) scale(0.98);
       opacity: 0;
       visibility: hidden;
-      transition: transform 0.28s var(--ease), opacity 0.28s ease, visibility 0.28s;
+      will-change: transform, opacity;
+      transition: transform 0.32s var(--ease-out-expo), opacity 0.28s ease, visibility 0.28s;
     }
-    #menuDrawer.open { transform: translateY(0) scale(1); opacity: 1; visibility: visible; }
+    #menuDrawer.open { transform: translate3d(0, 0, 0) scale(1); opacity: 1; visibility: visible; }
     .md-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
     .md-label { font-family: var(--font-meta); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-medium); }
     .md-controls { display: flex; gap: 0.4rem; }
@@ -190,9 +244,9 @@
       font-family: var(--font-display);
       font-size: 1.75rem;
       line-height: 1.1;
-      transition: color 0.18s ease;
+      transition: color 0.18s ease, transform 0.22s var(--ease-out-expo);
     }
-    .md-list a:hover { color: var(--color-primary); }
+    .md-list a:hover { color: var(--color-primary); transform: translate3d(4px, 0, 0); }
     .md-num, .md-pg { font-family: var(--font-meta); font-size: 0.75rem; color: var(--color-medium); flex-shrink: 0; }
     .md-dots { flex: 1; border-bottom: 1px dotted var(--color-medium-lighten); transform: translateY(-4px); }
     .md-socials {
@@ -217,7 +271,7 @@
       text-transform: uppercase;
     }
 
-    /* ================= SPLIT DOUBLE-BORDERED BUTTON ================= */
+    /* ================= SPLIT DOUBLE-BORDERED MAGNETIC BUTTON ================= */
     .ed-btn {
       display: inline-flex;
       align-items: stretch;
@@ -232,18 +286,19 @@
       overflow: hidden;
       background: transparent;
       box-shadow: 0 2px 6px rgba(41, 37, 31, 0.08);
-      transition: color 0.24s var(--ease), border-color 0.24s var(--ease);
+      will-change: transform;
+      transition: color 0.24s var(--ease), border-color 0.24s var(--ease), transform 0.28s var(--ease-out-expo);
     }
     .ed-btn::before {
       content: "";
       position: absolute;
       inset: 0;
       background: var(--color-primary);
-      transform: translateX(-101%);
+      transform: translate3d(-102%, 0, 0);
       transition: transform 0.26s var(--ease);
       z-index: 0;
     }
-    .ed-btn:hover::before { transform: translateX(0); }
+    .ed-btn:hover::before { transform: translate3d(0, 0, 0); }
     .ed-btn:hover { color: #f0e8dd; border-color: var(--color-primary); }
     .ed-btn > span {
       position: relative;
@@ -255,19 +310,64 @@
     .ed-btn .ic {
       border-left: 1px solid var(--color-on-main);
       padding: 0 0.65rem;
-      transition: border-color 0.24s var(--ease), transform 0.24s var(--ease);
+      transition: border-color 0.24s var(--ease), transform 0.26s var(--ease-out-expo);
     }
-    .ed-btn:hover .ic { border-left-color: rgba(240, 232, 221, 0.5); transform: translate(1px, -1px); }
+    .ed-btn:hover .ic { border-left-color: rgba(240, 232, 221, 0.5); transform: translate3d(2px, -2px, 0); }
+    .ed-btn:active { transform: translate3d(0, 1px, 0) scale(0.985) !important; }
 
-    /* ================= SECTION HEADER ROW ================= */
+    /* ================= GPU REVEAL UTILITIES ================= */
+    .char-mask { display: inline-block; overflow: hidden; vertical-align: bottom; }
+    .char {
+      display: inline-block;
+      transform: translate3d(0, 108%, 0);
+      will-change: transform;
+      transition: transform 0.85s var(--ease-out-expo);
+    }
+    body.entered .char { transform: translate3d(0, 0, 0); }
+
+    .hero-enter {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+      will-change: transform, opacity;
+      transition: transform 0.85s var(--ease-out-expo), opacity 0.7s ease;
+    }
+    body.entered .hero-enter { opacity: 1; transform: translate3d(0, 0, 0); }
+    body.entered .hero-enter.d1 { transition-delay: 0.18s; }
+    body.entered .hero-enter.d2 { transition-delay: 0.3s; }
+    body.entered .hero-enter.d3 { transition-delay: 0.4s; }
+
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      will-change: transform, opacity;
+      transition: transform 0.82s var(--ease-out-expo), opacity 0.68s ease;
+    }
+    .reveal.in { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    /* Hairline Draw-In */
     .sec-head {
+      position: relative;
       display: flex;
       align-items: baseline;
       gap: 0.75rem;
       padding-bottom: 0.8rem;
-      border-bottom: 1px solid var(--color-medium-lighten);
       margin-bottom: 2.75rem;
     }
+    .sec-head::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--color-medium-lighten);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+      transition: transform 0.95s var(--ease-out-expo);
+    }
+    .sec-head.in::after { transform: scaleX(1); }
+
     .sec-num { font-family: var(--font-meta); font-size: 0.75rem; color: var(--color-medium); flex-shrink: 0; }
     .sec-title {
       font-family: var(--font-display);
@@ -291,6 +391,32 @@
       color: var(--color-medium);
     }
 
+    /* Editorial Curtain Image Reveal */
+    .curtain {
+      position: relative;
+      overflow: hidden;
+    }
+    .curtain::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--color-medium);
+      transform-origin: right center;
+      transform: scaleX(1);
+      z-index: 3;
+      pointer-events: none;
+      will-change: transform;
+      transition: transform 0.9s var(--ease-curtain);
+    }
+    .curtain.in::after { transform: scaleX(0); }
+    .curtain img {
+      transform: scale(1.08);
+      will-change: transform;
+      transition: transform 1.05s var(--ease-out-expo);
+    }
+    .curtain.in img { transform: scale(1); }
+    .curtain.in:hover img { transform: scale(1.028); transition-duration: 0.45s; }
+
     /* ================= 01 · HERO (MANIFESTO) ================= */
     .hero {
       min-height: 100svh;
@@ -311,24 +437,39 @@
       font-family: var(--font-display);
       font-size: clamp(3.6rem, 15.2vw, 13.5rem);
       font-weight: 400;
-      line-height: 0.8;
+      line-height: 0.84;
       text-transform: uppercase;
       letter-spacing: 0.01em;
     }
     .dateline {
+      position: relative;
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 0.55rem 0;
       margin-top: 0.6rem;
-      border-top: 1px solid var(--color-medium-lighten);
-      border-bottom: 1px solid var(--color-medium-lighten);
       font-family: var(--font-meta);
       font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
+    .dateline::before, .dateline::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--color-medium-lighten);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.9s var(--ease-out-expo) 0.22s;
+    }
+    .dateline::before { top: 0; }
+    .dateline::after { bottom: 0; transition-delay: 0.3s; }
+    body.entered .dateline::before,
+    body.entered .dateline::after { transform: scaleX(1); }
+
     .hero-mid {
       display: flex;
       justify-content: space-between;
@@ -375,9 +516,9 @@
     .portrait-frame {
       border: 3px double var(--color-on-main);
       aspect-ratio: 4 / 5;
-      overflow: hidden;
       background: var(--color-medium);
       margin-bottom: 1.1rem;
+      will-change: transform;
     }
     .portrait-frame img {
       width: 100%;
@@ -385,11 +526,10 @@
       object-fit: cover;
       object-position: center top;
       display: block;
-      transition: transform 0.5s var(--ease);
     }
-    .portrait-frame:hover img { transform: scale(1.025); }
     .dash-links { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; font-family: var(--font-meta); font-size: 0.85rem; }
-    .dash-links a:hover { color: var(--color-primary); }
+    .dash-links a { display: inline-block; transition: color 0.18s ease, transform 0.22s var(--ease-out-expo); }
+    .dash-links a:hover { color: var(--color-primary); transform: translate3d(4px, 0, 0); }
 
     .prose {
       font-family: var(--font-body);
@@ -417,12 +557,7 @@
       justify-content: center;
       padding: 4rem 0;
     }
-    .interlude-inner {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
+    .interlude-inner { width: 100%; display: flex; align-items: center; gap: 1.5rem; }
     .interlude-line { flex: 1; border-bottom: 1px dotted var(--color-medium-lighten); }
     .interlude-text {
       max-width: 34rem;
@@ -443,12 +578,9 @@
       cursor: help;
       transition: background-size 0.35s var(--ease), color 0.25s ease;
     }
-    .redacted:hover, .redacted:focus {
-      background-size: 0% 100%;
-      color: var(--color-primary);
-    }
+    .redacted:hover, .redacted:focus { background-size: 0% 100%; color: var(--color-primary); }
 
-    /* ================= 03 · SELECTED WORK (FRONT PAGE + ARCHIVE) ================= */
+    /* ================= 03 · SELECTED WORK ================= */
     .cat-pills { display: inline-flex; gap: 0.35rem; flex-wrap: wrap; margin-left: 0.5rem; }
     .cat-pill {
       background: var(--color-medium-darken);
@@ -479,53 +611,16 @@
       color: var(--color-medium);
       margin-bottom: 1rem;
     }
-    .lead-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.4rem, 4.6vw, 4.2rem);
-      font-weight: 400;
-      line-height: 0.96;
-      margin-bottom: 0.9rem;
-    }
-    .lead-deck {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 1.55rem;
-      line-height: 1.2;
-      color: var(--color-medium-darken);
-      margin-bottom: 1.25rem;
-    }
-    .mono-copy {
-      font-family: var(--font-meta);
-      font-size: 0.875rem;
-      line-height: 1.52;
-      text-align: justify;
-      hyphens: auto;
-      margin-bottom: 1.4rem;
-    }
-    .sidebar {
-      border-left: 1px solid var(--color-medium-lighten);
-      padding-left: 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.75rem;
-    }
+    .lead-title { font-family: var(--font-display); font-size: clamp(2.4rem, 4.6vw, 4.2rem); font-weight: 400; line-height: 0.96; margin-bottom: 0.9rem; }
+    .lead-deck { font-family: var(--font-display); font-style: italic; font-size: 1.55rem; line-height: 1.2; color: var(--color-medium-darken); margin-bottom: 1.25rem; }
+    .mono-copy { font-family: var(--font-meta); font-size: 0.875rem; line-height: 1.52; text-align: justify; hyphens: auto; margin-bottom: 1.4rem; }
+    .sidebar { border-left: 1px solid var(--color-medium-lighten); padding-left: 2rem; display: flex; flex-direction: column; gap: 1.75rem; }
     .side-item { padding-bottom: 1.6rem; border-bottom: 1px solid var(--color-medium-lighten); }
     .side-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .side-title {
-      font-family: var(--font-display);
-      font-size: 1.85rem;
-      font-weight: 400;
-      line-height: 1.1;
-      margin: 0.45rem 0 0.65rem;
-    }
+    .side-title { font-family: var(--font-display); font-size: 1.85rem; font-weight: 400; line-height: 1.1; margin: 0.45rem 0 0.65rem; }
 
-    /* Archive 3-Column Carousel */
-    .archive-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 2.25rem 0 1.25rem;
-    }
+    /* Archive 3-Column Drag Strip */
+    .archive-head { display: flex; justify-content: space-between; align-items: center; margin: 2.25rem 0 1.25rem; }
     .archive-track {
       display: grid;
       grid-auto-flow: column;
@@ -535,7 +630,9 @@
       scrollbar-width: none;
       border-top: 1px solid var(--color-medium-lighten);
       border-bottom: 1px solid var(--color-medium-lighten);
+      cursor: grab;
     }
+    .archive-track.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
     .archive-track::-webkit-scrollbar { display: none; }
     .arch-card {
       scroll-snap-align: start;
@@ -545,18 +642,15 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 0.9rem;
+      transition: background-color 0.25s ease;
     }
+    .arch-card:hover { background-color: rgba(41, 37, 31, 0.035); }
     .arch-card:first-child { padding-left: 0; }
     .arch-card:last-child { border-right: none; }
     .arch-card h4 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 400; line-height: 1.12; }
 
-    /* ================= 04 · FEATURED BUILDS (STICKY INDEX + SHOWCASE) ================= */
-    .builds-layout {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 3rem;
-      align-items: start;
-    }
+    /* ================= 04 · FEATURED BUILDS ================= */
+    .builds-layout { display: grid; grid-template-columns: 220px 1fr; gap: 3rem; align-items: start; }
     .sticky-index {
       position: sticky;
       top: calc(var(--header-h) + 2rem);
@@ -566,8 +660,8 @@
       font-family: var(--font-meta);
       font-size: 0.82rem;
     }
-    .sticky-index a { color: var(--color-medium); transition: color 0.18s; }
-    .sticky-index a.active, .sticky-index a:hover { color: var(--color-on-main); font-weight: 700; }
+    .sticky-index a { color: var(--color-medium); transition: color 0.18s, transform 0.22s var(--ease-out-expo); }
+    .sticky-index a.active, .sticky-index a:hover { color: var(--color-on-main); font-weight: 700; transform: translate3d(4px, 0, 0); }
 
     .build-row {
       display: grid;
@@ -579,30 +673,18 @@
     }
     .build-row:first-child { padding-top: 0; }
     .build-row:last-child { border-bottom: none; }
-    .build-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.6rem, 4.8vw, 4.4rem);
-      font-weight: 400;
-      line-height: 0.92;
-      margin: 0.6rem 0 0.75rem;
-    }
-    .build-sub {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: clamp(1.35rem, 2.2vw, 1.9rem);
-      line-height: 1.22;
-      color: var(--color-medium-darken);
-      margin-bottom: 1.25rem;
-    }
+    .build-title { font-family: var(--font-display); font-size: clamp(2.6rem, 4.8vw, 4.4rem); font-weight: 400; line-height: 0.92; margin: 0.6rem 0 0.75rem; }
+    .build-sub { font-family: var(--font-display); font-style: italic; font-size: clamp(1.35rem, 2.2vw, 1.9rem); line-height: 1.22; color: var(--color-medium-darken); margin-bottom: 1.25rem; }
     .media-double {
       border: 3px double var(--color-on-main);
       padding: 0.55rem;
       background: var(--color-neutral);
+      will-change: transform;
     }
     .media-double img { width: 100%; display: block; }
     .phone-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
 
-    /* ================= 05 · CREDENTIALS & EXPERIENCE (2-COL NEWSPAPER) ================= */
+    /* ================= 05 · CREDENTIALS ================= */
     .press-row {
       display: grid;
       grid-template-columns: 1fr 2fr;
@@ -612,20 +694,8 @@
       align-items: start;
     }
     .press-row:first-of-type { padding-top: 0; }
-    .press-outlet {
-      font-family: var(--font-display);
-      font-size: clamp(2.6rem, 4.8vw, 4.4rem);
-      font-weight: 400;
-      line-height: 0.92;
-      margin-bottom: 0.75rem;
-    }
-    .press-headline {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      font-weight: 400;
-      line-height: 1.06;
-      margin-bottom: 1.15rem;
-    }
+    .press-outlet { font-family: var(--font-display); font-size: clamp(2.6rem, 4.8vw, 4.4rem); font-weight: 400; line-height: 0.92; margin-bottom: 0.75rem; }
+    .press-headline { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 400; line-height: 1.06; margin-bottom: 1.15rem; }
     .news-cols {
       columns: 2;
       column-gap: 2rem;
@@ -639,9 +709,9 @@
     }
     .news-cols p { margin-bottom: 0.85rem; }
 
-    /* ================= BACK-PAGE DARK MASTHEAD FOOTER ================= */
+    /* ================= STICKY BACK-PAGE DARK FOOTER ================= */
     .continued {
-      padding: 4rem 0 2.5rem;
+      padding: 4rem 0 3.25rem;
       text-align: center;
       font-family: var(--font-meta);
       font-style: italic;
@@ -649,21 +719,15 @@
       color: var(--color-medium);
     }
     .back-footer {
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
       background: var(--color-on-main);
       color: var(--color-main);
       padding: clamp(3rem, 6vw, 5rem) 0 2.5rem;
     }
-    .bf-grid {
-      display: grid;
-      grid-template-columns: minmax(190px, 260px) 1fr;
-      gap: clamp(2rem, 5vw, 5rem);
-      align-items: stretch;
-    }
-    .bf-photo {
-      border: 3px double var(--color-main);
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-    }
+    .bf-grid { display: grid; grid-template-columns: minmax(190px, 260px) 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: stretch; }
+    .bf-photo { border: 3px double var(--color-main); aspect-ratio: 4 / 5; overflow: hidden; }
     .bf-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
     .bf-right {
       display: flex;
@@ -676,26 +740,42 @@
     .bf-kicker { font-family: var(--font-meta); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; margin-bottom: 0.4rem; }
     .bf-title { font-family: var(--font-display); font-size: clamp(2.8rem, 5vw, 4.4rem); font-weight: 400; line-height: 0.95; margin-bottom: 1.5rem; }
     .bf-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-family: var(--font-meta); font-size: 0.88rem; margin-bottom: 1.75rem; }
-    .bf-links a { display: flex; align-items: baseline; gap: 0.75rem; transition: color 0.18s; }
-    .bf-links a:hover { color: var(--color-primary); }
+    .bf-links a { display: flex; align-items: baseline; gap: 0.75rem; transition: color 0.18s, transform 0.22s var(--ease-out-expo); }
+    .bf-links a:hover { color: var(--color-primary); transform: translate3d(4px, 0, 0); }
     .bf-dots { flex: 1; border-bottom: 1px dotted rgba(217, 208, 196, 0.45); transform: translateY(-4px); }
     .bf-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-family: var(--font-meta); font-size: 0.8rem; opacity: 0.8; }
     .bf-credit { margin-top: 1.25rem; text-align: right; font-family: var(--font-meta); font-size: 0.72rem; opacity: 0.65; }
 
-    /* ================= RESPONSIVE ================= */
-    @media (max-width: 960px) {
-      .about-grid, .front-split, .builds-layout, .build-row, .press-row, .bf-grid {
-        grid-template-columns: 1fr;
+    /* ================= REDUCED MOTION ================= */
+    @media (prefers-reduced-motion: reduce) {
+      #preloader, #inkCursor { display: none !important; }
+      .char, .hero-enter, .reveal, .sec-head::after, .dateline::before, .dateline::after, .curtain::after, .curtain img {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
       }
+      .curtain::after { display: none !important; }
+      .back-footer { position: relative; }
+    }
+
+    @media (max-width: 960px) {
+      .about-grid, .front-split, .builds-layout, .build-row, .press-row, .bf-grid { grid-template-columns: 1fr; }
       .sidebar { border-left: none; border-top: 1px solid var(--color-medium-lighten); padding-left: 0; padding-top: 2rem; }
       .sticky-index { position: static; flex-direction: row; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
       .archive-track { grid-auto-columns: 85%; }
       .news-cols { columns: 1; }
       .issn { display: none; }
+      .back-footer { position: relative; }
     }
   </style>
 </head>
 <body>
+
+  <!-- TERRACOTTA READING PROGRESS HAIRLINE -->
+  <div id="readProgress" aria-hidden="true"></div>
+
+  <!-- EDITORIAL INK CURSOR -->
+  <div id="inkCursor" aria-hidden="true"></div>
 
   <!-- PRELOADER -->
   <div id="preloader" aria-hidden="true">
@@ -711,8 +791,8 @@
         <span>Malaysia</span>
       </div>
       <div class="h-right">
-        <a href="#home" class="h-name">Adry Saiful Adam</a>
-        <button class="sq-btn" id="openMenu" aria-label="Open menu" aria-expanded="false">
+        <a href="#home" class="h-name" data-scroll>Adry Saiful Adam</a>
+        <button class="sq-btn magnetic" id="openMenu" aria-label="Open menu" aria-expanded="false">
           <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.4">
             <line x1="0" y1="1" x2="14" y2="1"/><line x1="0" y1="5" x2="14" y2="5"/><line x1="0" y1="9" x2="14" y2="9"/>
           </svg>
@@ -727,20 +807,20 @@
     <div class="md-top">
       <span class="md-label">Supplement</span>
       <div class="md-controls">
-        <button class="sq-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Light / Dark Newsprint">
+        <button class="sq-btn magnetic" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Light / Dark Newsprint">
           <span id="themeIcon" style="font-size:13px;">☾</span>
         </button>
-        <button class="sq-btn" id="closeMenu" aria-label="Close menu">✕</button>
+        <button class="sq-btn magnetic" id="closeMenu" aria-label="Close menu"><span>✕</span></button>
       </div>
     </div>
     <div class="md-title">Contents</div>
     <div class="md-sub">In this issue · Edition v2.0.0</div>
     <ul class="md-list">
-      <li><a href="#home" class="md-nav"><span class="md-num">01</span><span>Manifesto</span><span class="md-dots"></span><span class="md-pg">P. 1</span></a></li>
-      <li><a href="#about" class="md-nav"><span class="md-num">02</span><span>About</span><span class="md-dots"></span><span class="md-pg">P. 2</span></a></li>
-      <li><a href="#work" class="md-nav"><span class="md-num">03</span><span>Selected Work</span><span class="md-dots"></span><span class="md-pg">P. 3</span></a></li>
-      <li><a href="#builds" class="md-nav"><span class="md-num">04</span><span>Featured Builds</span><span class="md-dots"></span><span class="md-pg">P. 10</span></a></li>
-      <li><a href="#credentials" class="md-nav"><span class="md-num">05</span><span>Credentials</span><span class="md-dots"></span><span class="md-pg">P. 14</span></a></li>
+      <li><a href="#home" class="md-nav" data-scroll><span class="md-num">01</span><span>Manifesto</span><span class="md-dots"></span><span class="md-pg">P. 1</span></a></li>
+      <li><a href="#about" class="md-nav" data-scroll><span class="md-num">02</span><span>About</span><span class="md-dots"></span><span class="md-pg">P. 2</span></a></li>
+      <li><a href="#work" class="md-nav" data-scroll><span class="md-num">03</span><span>Selected Work</span><span class="md-dots"></span><span class="md-pg">P. 3</span></a></li>
+      <li><a href="#builds" class="md-nav" data-scroll><span class="md-num">04</span><span>Featured Builds</span><span class="md-dots"></span><span class="md-pg">P. 10</span></a></li>
+      <li><a href="#credentials" class="md-nav" data-scroll><span class="md-num">05</span><span>Credentials</span><span class="md-dots"></span><span class="md-pg">P. 14</span></a></li>
     </ul>
     <div class="md-socials">
       <a href="https://www.linkedin.com/in/adrysaiful/" target="_blank" rel="noopener">LinkedIn —</a>
@@ -754,381 +834,384 @@
     </div>
   </nav>
 
-  <!-- 01 · HERO (MANIFESTO) -->
-  <section id="home" class="hero wrap">
-    <div>
-      <div class="masthead-box">
-        <h1>BUILD LOG</h1>
-      </div>
-      <div class="dateline">
-        <span id="dlDay">MONDAY</span>
-        <span id="dlDate">DECEMBER 28</span>
-        <span id="dlYear">2026</span>
-      </div>
-    </div>
+  <!-- MAIN NEWSPRINT SHEET (LIFTS TO REVEAL STICKY BACK-PAGE FOOTER) -->
+  <div class="page-sheet">
 
-    <div class="hero-mid">
+    <!-- 01 · HERO (MANIFESTO) -->
+    <section id="home" class="hero wrap">
       <div>
-        <h2 class="hero-thesis">
-          Too many student portfolios are full of clones. <em>I ship real software.</em>
-        </h2>
-        <a href="#about" class="ed-btn">
-          <span>Discover More</span>
-          <span class="ic">↓</span>
-        </a>
-      </div>
-
-      <div class="issn" aria-hidden="true">
-        <svg width="96" height="62" viewBox="0 0 96 62" fill="currentColor">
-          <rect x="0" width="2" height="62"/><rect x="4" width="1" height="62"/><rect x="8" width="3" height="62"/>
-          <rect x="13" width="1" height="62"/><rect x="17" width="2" height="62"/><rect x="22" width="4" height="62"/>
-          <rect x="28" width="1" height="62"/><rect x="32" width="2" height="62"/><rect x="37" width="3" height="62"/>
-          <rect x="42" width="1" height="62"/><rect x="46" width="4" height="62"/><rect x="52" width="1" height="62"/>
-          <rect x="56" width="2" height="62"/><rect x="61" width="3" height="62"/><rect x="66" width="1" height="62"/>
-          <rect x="70" width="2" height="62"/><rect x="75" width="4" height="62"/><rect x="81" width="1" height="62"/>
-          <rect x="85" width="2" height="62"/><rect x="90" width="3" height="62"/><rect x="95" width="1" height="62"/>
-        </svg>
-        <span>9 772026 032520</span>
-      </div>
-    </div>
-
-    <div class="sec-foot" style="margin-top: 0;">
-      <span>P. 1</span>
-      <span>Manifesto</span>
-    </div>
-  </section>
-
-  <!-- 02 · ABOUT -->
-  <section id="about" class="page-sec wrap">
-    <div class="sec-head">
-      <span class="sec-num">02</span>
-      <h2 class="sec-title">About</h2>
-      <span class="sec-dots"></span>
-      <span class="sec-meta">Software Development (Hons) · UTeM</span>
-    </div>
-
-    <div class="about-grid">
-      <div>
-        <div class="kicker">Foreword</div>
-        <div class="portrait-frame">
-          <img src="assets/pfp.jpg" alt="Adry Saiful Adam" />
+        <div class="masthead-box">
+          <h1 id="mastheadText">BUILD LOG</h1>
         </div>
-        <ul class="dash-links">
-          <li><a href="/proof-of-work.pdf" target="_blank" rel="noopener">— Proof of Work Deck (PDF)</a></li>
-          <li><a href="https://github.com/adrysaiful" target="_blank" rel="noopener">— GitHub</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <p class="prose">
-          I'm Adry Saiful Adam, a Diploma in Computer Science graduate currently pursuing my Bachelor of Computer Science (Software Development) with Honours at Universiti Teknikal Malaysia Melaka (UTeM). My focus sits where clean interfaces meet working backend systems: full-stack web platforms in Next.js and PHP, native Android apps in Kotlin, cross-platform Flutter apps, and zero-dependency AI workflow automations.
-        </p>
-        <p class="prose">
-          During my ten-week industrial training at DNP Consult Sdn Bhd in Shah Alam, I rebuilt the engineering firm's legacy Weebly site into a custom PHP/JavaScript platform and replaced manual email-only applications with an automated PHPMailer HR career portal. Back at UTeM, my Diploma final year project — JobGo, a real-time WebSocket job marketplace with weighted candidate matching — earned the Bronze Award at the 2026 Showcase Projek Diploma Innovation Competition.
-        </p>
-        <blockquote class="pull-quote">
-          A repository is easy to fork. A working system people rely on lasts much longer.
-        </blockquote>
-        <div class="btn-row">
-          <a href="mailto:adrysaiful123@gmail.com" class="ed-btn"><span>Contact Me</span><span class="ic">↗</span></a>
-          <a href="https://www.linkedin.com/in/adrysaiful/" target="_blank" rel="noopener" class="ed-btn"><span>LinkedIn</span><span class="ic">↗</span></a>
+        <div class="dateline hero-enter d1">
+          <span id="dlDay">MONDAY</span>
+          <span id="dlDate">DECEMBER 28</span>
+          <span id="dlYear">2026</span>
         </div>
       </div>
+
+      <div class="hero-mid">
+        <div>
+          <h2 class="hero-thesis hero-enter d2">
+            Too many student portfolios are full of clones. <em>I ship real software.</em>
+          </h2>
+          <div class="hero-enter d3">
+            <a href="#about" class="ed-btn magnetic" data-scroll>
+              <span>Discover More</span>
+              <span class="ic">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="issn hero-enter d3" aria-hidden="true">
+          <svg width="96" height="62" viewBox="0 0 96 62" fill="currentColor">
+            <rect x="0" width="2" height="62"/><rect x="4" width="1" height="62"/><rect x="8" width="3" height="62"/>
+            <rect x="13" width="1" height="62"/><rect x="17" width="2" height="62"/><rect x="22" width="4" height="62"/>
+            <rect x="28" width="1" height="62"/><rect x="32" width="2" height="62"/><rect x="37" width="3" height="62"/>
+            <rect x="42" width="1" height="62"/><rect x="46" width="4" height="62"/><rect x="52" width="1" height="62"/>
+            <rect x="56" width="2" height="62"/><rect x="61" width="3" height="62"/><rect x="66" width="1" height="62"/>
+            <rect x="70" width="2" height="62"/><rect x="75" width="4" height="62"/><rect x="81" width="1" height="62"/>
+            <rect x="85" width="2" height="62"/><rect x="90" width="3" height="62"/><rect x="95" width="1" height="62"/>
+          </svg>
+          <span>9 772026 032520</span>
+        </div>
+      </div>
+
+      <div class="sec-foot" style="margin-top: 0;">
+        <span>P. 1</span>
+        <span>Manifesto</span>
+      </div>
+    </section>
+
+    <!-- 02 · ABOUT -->
+    <section id="about" class="page-sec wrap">
+      <div class="sec-head" data-observe>
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">About</h2>
+        <span class="sec-dots"></span>
+        <span class="sec-meta">Software Development (Hons) · UTeM</span>
+      </div>
+
+      <div class="about-grid">
+        <div>
+          <div class="kicker">Foreword</div>
+          <div class="portrait-frame curtain" data-observe data-parallax="14">
+            <img src="assets/pfp.jpg" alt="Adry Saiful Adam" />
+          </div>
+          <ul class="dash-links reveal" data-observe>
+            <li><a href="/proof-of-work.pdf" target="_blank" rel="noopener">— Proof of Work Deck (PDF)</a></li>
+            <li><a href="https://github.com/adrysaiful" target="_blank" rel="noopener">— GitHub</a></li>
+          </ul>
+        </div>
+
+        <div class="reveal" data-observe>
+          <p class="prose">
+            I'm Adry Saiful Adam, a Diploma in Computer Science graduate currently pursuing my Bachelor of Computer Science (Software Development) with Honours at Universiti Teknikal Malaysia Melaka (UTeM). My focus sits where clean interfaces meet working backend systems: full-stack web platforms in Next.js and PHP, native Android apps in Kotlin, cross-platform Flutter apps, and zero-dependency AI workflow automations.
+          </p>
+          <p class="prose">
+            During my ten-week industrial training at DNP Consult Sdn Bhd in Shah Alam, I rebuilt the engineering firm's legacy Weebly site into a custom PHP/JavaScript platform and replaced manual email-only applications with an automated PHPMailer HR career portal. Back at UTeM, my Diploma final year project — JobGo, a real-time WebSocket job marketplace with weighted candidate matching — earned the Bronze Award at the 2026 Showcase Projek Diploma Innovation Competition.
+          </p>
+          <blockquote class="pull-quote">
+            A repository is easy to fork. A working system people rely on lasts much longer.
+          </blockquote>
+          <div class="btn-row">
+            <a href="mailto:adrysaiful123@gmail.com" class="ed-btn magnetic"><span>Contact Me</span><span class="ic">↗</span></a>
+            <a href="https://www.linkedin.com/in/adrysaiful/" target="_blank" rel="noopener" class="ed-btn magnetic"><span>LinkedIn</span><span class="ic">↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-foot">
+        <span>P. 2</span>
+        <span>About</span>
+      </div>
+    </section>
+
+    <!-- EDITORIAL INTERLUDE -->
+    <div class="interlude wrap reveal" data-observe>
+      <div class="interlude-inner">
+        <div class="interlude-line"></div>
+        <p class="interlude-text">
+          Note to the reader: the inked-out parts are <span class="redacted" tabindex="0">half-finished clones</span>, so as not to offend anyone's portfolio. Hover over them to read them.
+        </p>
+        <div class="interlude-line"></div>
+      </div>
     </div>
 
-    <div class="sec-foot">
-      <span>P. 2</span>
-      <span>About</span>
-    </div>
-  </section>
+    <!-- 03 · SELECTED WORK -->
+    <section id="work" class="page-sec wrap">
+      <div class="sec-head" data-observe>
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">Selected Work</h2>
+        <span class="sec-dots"></span>
+        <span class="sec-meta">P. 3</span>
+      </div>
 
-  <!-- EDITORIAL INTERLUDE -->
-  <div class="interlude wrap">
-    <div class="interlude-inner">
-      <div class="interlude-line"></div>
-      <p class="interlude-text">
-        Note to the reader: the inked-out parts are <span class="redacted" tabindex="0">half-finished clones</span>, so as not to offend anyone's portfolio. Hover over them to read them.
-      </p>
-      <div class="interlude-line"></div>
-    </div>
+      <div class="front-split">
+        <article class="reveal" data-observe>
+          <div class="lead-dateline">
+            <span>SHAH ALAM, MALAYSIA · JUL – SEP 2025</span>
+            <span class="cat-pills">
+              <span class="cat-pill">Internship</span>
+              <span class="cat-pill">Full-Stack</span>
+            </span>
+          </div>
+          <h3 class="lead-title">DNP Consult Sdn Bhd: Corporate Website &amp; Automated HR Portal</h3>
+          <p class="lead-deck">Replacing an outdated Weebly site and manual email-only hiring bottleneck in ten weeks.</p>
+          <p class="mono-copy">
+            Embedded in the IT and Administrative department of a civil and structural engineering consultancy, I rebuilt the firm's public presence from scratch using PHP, HTML5, CSS3, JavaScript, and XAMPP. Alongside responsive project galleries for Bukit Raja, Chemara East, Kwasa, and BIM engineering portfolios, I eliminated manual email applications by shipping an online career portal with PDF/DOC/DOCX resume uploads, server-side sanitization, and automated PHPMailer (SMTP) routing straight to HR — plus staging QA and domain transfer via Shinjiru.
+          </p>
+          <a href="/proof-of-work.pdf" target="_blank" rel="noopener" class="ed-btn magnetic">
+            <span>Read Case Study Deck</span><span class="ic">↗</span>
+          </a>
+        </article>
+
+        <aside class="sidebar reveal" data-observe>
+          <div class="kicker" style="margin-bottom: -0.5rem;">Sidebar</div>
+
+          <article class="side-item">
+            <div class="lead-dateline">
+              <span>UTeM · JAN 2026</span>
+              <span class="cat-pills"><span class="cat-pill">Bronze Award</span></span>
+            </div>
+            <h4 class="side-title">JobGo — Real-Time Job Marketplace</h4>
+            <p class="mono-copy">
+              Full-stack PHP, MySQL, and Ratchet WebSockets (cboden/ratchet) platform with a weighted matching engine (40% skills, 25% salary, 20% location, 15% experience), automated application quality scoring, live chat, and multi-role analytics.
+            </p>
+            <a href="/proof-of-work.pdf" target="_blank" rel="noopener" class="ed-btn magnetic">
+              <span>View Proof Deck</span><span class="ic">↗</span>
+            </a>
+          </article>
+
+          <article class="side-item">
+            <div class="lead-dateline">
+              <span>NODE.JS · 2026</span>
+              <span class="cat-pills"><span class="cat-pill">AI Automation</span></span>
+            </div>
+            <h4 class="side-title">AI Lead Responder Kit</h4>
+            <p class="mono-copy">
+              Zero-dependency Node.js webhook engine &amp; CRM dashboard that scores inbound leads (HOT/WARM/COLD), drafts replies via Gemini/Groq/Ollama/OpenAI, and bundles an embeddable website widget, n8n workflow, and Google Apps Script.
+            </p>
+            <a href="https://github.com/adrysaiful/ai-lead-responder" target="_blank" rel="noopener" class="ed-btn magnetic">
+              <span>View on GitHub</span><span class="ic">↗</span>
+            </a>
+          </article>
+        </aside>
+      </div>
+
+      <!-- Archive 3-Column Drag Strip -->
+      <div class="archive-head reveal" data-observe>
+        <div class="kicker" style="margin: 0;">Archive · Drag or Paginate</div>
+        <div style="display: flex; gap: 0.4rem;">
+          <button class="sq-btn magnetic" id="archPrev" aria-label="Scroll archive left"><span>←</span></button>
+          <button class="sq-btn magnetic" id="archNext" aria-label="Scroll archive right"><span>→</span></button>
+        </div>
+      </div>
+
+      <div class="archive-track reveal" id="archiveTrack" data-observe>
+        <article class="arch-card">
+          <div>
+            <div class="lead-dateline"><span>NEXT.JS 16 · VERCEL</span></div>
+            <h4>Aurasy Travel &amp; Tours</h4>
+          </div>
+          <p class="mono-copy">Responsive editorial travel agency web platform built with Next.js 16, React 19, TypeScript, and Tailwind CSS 4 with transparent RM pricing and WCAG-AA contrast.</p>
+          <div><a href="https://aurasy-travel.vercel.app" target="_blank" rel="noopener" class="ed-btn magnetic"><span>Visit Live Site</span><span class="ic">↗</span></a></div>
+        </article>
+
+        <article class="arch-card">
+          <div>
+            <div class="lead-dateline"><span>HTML5 / JS · VERCEL</span></div>
+            <h4>Rantau UK Community Portal</h4>
+          </div>
+          <p class="mono-copy">Concept Malaysian diaspora network portal across Britain with dark/light theming, custom typography, and zero framework overhead.</p>
+          <div><a href="https://rantau-uk-web26-steel.vercel.app" target="_blank" rel="noopener" class="ed-btn magnetic"><span>Visit Live Site</span><span class="ic">↗</span></a></div>
+        </article>
+
+        <article class="arch-card">
+          <div>
+            <div class="lead-dateline"><span>C++17 · HTML5 / SVG</span></div>
+            <h4>Algorithm Analysis Visualizer</h4>
+          </div>
+          <p class="mono-copy">Greedy (Prim's, Kruskal's with Union-Find) and Dynamic Programming (Coin Change, Fibonacci) C++17 benchmarks paired with an interactive browser visualizer.</p>
+          <div><a href="https://github.com/adrysaiful/algo-analysis-visualizer" target="_blank" rel="noopener" class="ed-btn magnetic"><span>View on GitHub</span><span class="ic">↗</span></a></div>
+        </article>
+
+        <article class="arch-card">
+          <div>
+            <div class="lead-dateline"><span>PHP · MYSQL</span></div>
+            <h4>FairShare Expense Splitter</h4>
+          </div>
+          <p class="mono-copy">Lightweight Splitwise-style group expense sharing web app with user accounts, equal splits, automatic per-group balance calculations, and settlements.</p>
+          <div><a href="https://www.linkedin.com/in/adrysaiful/details/projects/" target="_blank" rel="noopener" class="ed-btn magnetic"><span>Project Details</span><span class="ic">↗</span></a></div>
+        </article>
+
+        <article class="arch-card">
+          <div>
+            <div class="lead-dateline"><span>C# · SQL SERVER</span></div>
+            <h4>MatchaMatchalahCafe POS</h4>
+          </div>
+          <p class="mono-copy">Event-driven C# Windows Forms cafe ordering &amp; admin desktop system integrated with SQL Server for menu management, ordering, and customer feedback.</p>
+          <div><a href="https://www.linkedin.com/in/adrysaiful/details/projects/" target="_blank" rel="noopener" class="ed-btn magnetic"><span>Project Details</span><span class="ic">↗</span></a></div>
+        </article>
+
+        <article class="arch-card">
+          <div>
+            <div class="lead-dateline"><span>PYTHON · DATA SCIENCE</span></div>
+            <h4>Tesla Sales Revenue Capstone</h4>
+          </div>
+          <p class="mono-copy">Led a 2-person Data Science capstone analysing Kaggle Tesla sales data through EDA, modelling, and evaluation to forecast revenue drivers.</p>
+          <div><a href="https://www.linkedin.com/in/adrysaiful/details/projects/" target="_blank" rel="noopener" class="ed-btn magnetic"><span>Project Details</span><span class="ic">↗</span></a></div>
+        </article>
+      </div>
+
+      <div class="sec-foot">
+        <span>P. 3</span>
+        <span>Selected Work</span>
+      </div>
+    </section>
+
+    <!-- 04 · FEATURED BUILDS -->
+    <section id="builds" class="page-sec wrap">
+      <div class="sec-head" data-observe>
+        <span class="sec-num">04</span>
+        <h2 class="sec-title">Featured Builds</h2>
+        <span class="sec-dots"></span>
+        <span class="sec-meta">P. 10</span>
+      </div>
+
+      <div class="builds-layout">
+        <aside class="sticky-index" aria-label="Featured builds index">
+          <a href="#build-litpod" class="active" data-scroll>— LitPod Android App</a>
+          <a href="#build-ailead" data-scroll>– AI Lead Responder</a>
+        </aside>
+
+        <div>
+          <article id="build-litpod" class="build-row">
+            <div class="reveal" data-observe>
+              <div class="lead-dateline">
+                <span>KOTLIN · MATERIAL 3 · MVVM</span>
+                <span class="cat-pills"><span class="cat-pill">Android</span></span>
+              </div>
+              <h3 class="build-title">LitPod</h3>
+              <p class="build-sub">Smart study pod &amp; Open Library reservation system for UTeM.</p>
+              <p class="prose">
+                Built for BITP 3453 Mobile Application Development, LitPod goes beyond static screens: five Material Design 3 activities with adaptive Light and Dark reading themes, three Room database tables with slot double-booking prevention, Retrofit 2 + OkHttp integration against the Open Library REST API with offline campus fallback, and a WorkManager background worker that audits reservations and posts daily alerts.
+              </p>
+              <div class="btn-row">
+                <a href="https://github.com/adrysaiful/litpod-android" target="_blank" rel="noopener" class="ed-btn magnetic">
+                  <span>Source on GitHub</span><span class="ic">↗</span>
+                </a>
+              </div>
+            </div>
+            <div class="media-double curtain" data-observe data-parallax="16">
+              <div class="phone-pair">
+                <img src="assets/litpod_light.png" alt="LitPod Light Mode" loading="lazy" />
+                <img src="assets/litpod_dark.png" alt="LitPod Dark Mode" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <article id="build-ailead" class="build-row">
+            <div class="reveal" data-observe>
+              <div class="lead-dateline">
+                <span>NODE.JS · N8N · APPS SCRIPT</span>
+                <span class="cat-pills"><span class="cat-pill">Automation</span></span>
+              </div>
+              <h3 class="build-title">AI Lead Responder</h3>
+              <p class="build-sub">Zero-dependency lead scoring, spam filtering &amp; instant follow-up kit.</p>
+              <p class="prose">
+                Designed to run at $0 upfront cost, AI Lead Responder captures inbound leads via webhook, classifies them as HOT, WARM, or COLD, and drafts personalized SMS and email responses using Google Gemini Free Tier, Groq, local Ollama, OpenAI, or Anthropic — bundled with a 1-line embeddable website quote widget, an importable n8n workflow, and a Google Forms + Gmail Apps Script.
+              </p>
+              <div class="btn-row">
+                <a href="https://github.com/adrysaiful/ai-lead-responder" target="_blank" rel="noopener" class="ed-btn magnetic">
+                  <span>Source on GitHub</span><span class="ic">↗</span>
+                </a>
+              </div>
+            </div>
+            <div class="media-double curtain" data-observe data-parallax="16">
+              <img src="assets/ai_lead.jpg" alt="AI Lead Responder Overview" loading="lazy" />
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="sec-foot">
+        <span>P. 10</span>
+        <span>Featured Builds</span>
+      </div>
+    </section>
+
+    <!-- 05 · CREDENTIALS -->
+    <section id="credentials" class="page-sec wrap">
+      <div class="sec-head" data-observe>
+        <span class="sec-num">05</span>
+        <h2 class="sec-title">Credentials</h2>
+        <span class="sec-dots"></span>
+        <span class="sec-meta">P. 14</span>
+      </div>
+
+      <div class="kicker">Education &amp; Certifications</div>
+
+      <article class="press-row reveal" data-observe>
+        <div>
+          <h3 class="press-outlet">UTeM FTMK</h3>
+          <div class="lead-dateline"><span>MELAKA · 2023 – PRESENT</span></div>
+          <div class="cat-pills" style="margin-left:0;">
+            <span class="cat-pill">Honours</span>
+            <span class="cat-pill">Bronze 2026</span>
+          </div>
+        </div>
+        <div>
+          <h4 class="press-headline">From Diploma in Computer Science to Software Development (Hons)</h4>
+          <div class="news-cols">
+            <p>
+              Graduated with a Diploma in Computer Science (2023–2026) from Fakulti Teknologi Maklumat dan Komunikasi (FTMK), Universiti Teknikal Malaysia Melaka, earning the Bronze Award at the Showcase Projek Diploma Innovation Competition 2026 for JobGo.
+            </p>
+            <p>
+              Currently pursuing the Bachelor of Computer Science (Software Development) with Honours (2026–Present), shipping production web platforms, Kotlin &amp; Flutter mobile apps, Oracle PL/SQL databases, and formal 36-page Software Engineering SRS documentation.
+            </p>
+          </div>
+          <a href="https://www.linkedin.com/in/adrysaiful/" target="_blank" rel="noopener" class="ed-btn magnetic">
+            <span>Full Profile on LinkedIn</span><span class="ic">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="press-row reveal" data-observe style="border-bottom: none;">
+        <div>
+          <h3 class="press-outlet">DataCamp</h3>
+          <div class="lead-dateline"><span>NOV – DEC 2025</span></div>
+          <div class="cat-pills" style="margin-left:0;">
+            <span class="cat-pill">Python</span>
+            <span class="cat-pill">ML &amp; BI</span>
+          </div>
+        </div>
+        <div>
+          <h4 class="press-headline">Six Verified Certifications in Python, Machine Learning &amp; Power BI</h4>
+          <div class="news-cols">
+            <p>
+              Completed Cleaning Data in Python (#44204731), Exploratory Data Analysis in Python (#44210241), and Understanding Machine Learning (#44775038) in November 2025.
+            </p>
+            <p>
+              Followed by Preprocessing for Machine Learning in Python (#44775090), End-to-End Machine Learning (#44902757), and Introduction to Power BI (#45030223) in December 2025 — applied directly to the Tesla Sales Revenue Prediction capstone.
+            </p>
+          </div>
+          <a href="https://www.linkedin.com/in/adrysaiful/details/certifications/" target="_blank" rel="noopener" class="ed-btn magnetic">
+            <span>Verify Certifications</span><span class="ic">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <div class="sec-foot">
+        <span>P. 14</span>
+        <span>Credentials</span>
+      </div>
+    </section>
+
+    <div class="continued wrap">Continued on the back page.</div>
   </div>
 
-  <!-- 03 · SELECTED WORK (FRONT-PAGE LEAD + SIDEBAR + ARCHIVE) -->
-  <section id="work" class="page-sec wrap">
-    <div class="sec-head">
-      <span class="sec-num">03</span>
-      <h2 class="sec-title">Selected Work</h2>
-      <span class="sec-dots"></span>
-      <span class="sec-meta">P. 3</span>
-    </div>
-
-    <div class="front-split">
-      <!-- Lead Story -->
-      <article>
-        <div class="lead-dateline">
-          <span>SHAH ALAM, MALAYSIA · JUL – SEP 2025</span>
-          <span class="cat-pills">
-            <span class="cat-pill">Internship</span>
-            <span class="cat-pill">Full-Stack</span>
-          </span>
-        </div>
-        <h3 class="lead-title">DNP Consult Sdn Bhd: Corporate Website &amp; Automated HR Portal</h3>
-        <p class="lead-deck">Replacing an outdated Weebly site and manual email-only hiring bottleneck in ten weeks.</p>
-        <p class="mono-copy">
-          Embedded in the IT and Administrative department of a civil and structural engineering consultancy, I rebuilt the firm's public presence from scratch using PHP, HTML5, CSS3, JavaScript, and XAMPP. Alongside responsive project galleries for Bukit Raja, Chemara East, Kwasa, and BIM engineering portfolios, I eliminated manual email applications by shipping an online career portal with PDF/DOC/DOCX resume uploads, server-side sanitization, and automated PHPMailer (SMTP) routing straight to HR — plus staging QA and domain transfer via Shinjiru.
-        </p>
-        <a href="/proof-of-work.pdf" target="_blank" rel="noopener" class="ed-btn">
-          <span>Read Case Study Deck</span><span class="ic">↗</span>
-        </a>
-      </article>
-
-      <!-- Sidebar -->
-      <aside class="sidebar">
-        <div class="kicker" style="margin-bottom: -0.5rem;">Sidebar</div>
-
-        <article class="side-item">
-          <div class="lead-dateline">
-            <span>UTeM · JAN 2026</span>
-            <span class="cat-pills"><span class="cat-pill">Bronze Award</span></span>
-          </div>
-          <h4 class="side-title">JobGo — Real-Time Job Marketplace</h4>
-          <p class="mono-copy">
-            Full-stack PHP, MySQL, and Ratchet WebSockets (cboden/ratchet) platform with a weighted matching engine (40% skills, 25% salary, 20% location, 15% experience), automated application quality scoring, live chat, and multi-role analytics.
-          </p>
-          <a href="/proof-of-work.pdf" target="_blank" rel="noopener" class="ed-btn">
-            <span>View Proof Deck</span><span class="ic">↗</span>
-          </a>
-        </article>
-
-        <article class="side-item">
-          <div class="lead-dateline">
-            <span>NODE.JS · 2026</span>
-            <span class="cat-pills"><span class="cat-pill">AI Automation</span></span>
-          </div>
-          <h4 class="side-title">AI Lead Responder Kit</h4>
-          <p class="mono-copy">
-            Zero-dependency Node.js webhook engine &amp; CRM dashboard that scores inbound leads (HOT/WARM/COLD), drafts replies via Gemini/Groq/Ollama/OpenAI, and bundles an embeddable website widget, n8n workflow, and Google Apps Script.
-          </p>
-          <a href="https://github.com/adrysaiful/ai-lead-responder" target="_blank" rel="noopener" class="ed-btn">
-            <span>View on GitHub</span><span class="ic">↗</span>
-          </a>
-        </article>
-      </aside>
-    </div>
-
-    <!-- Archive 3-Column Strip -->
-    <div class="archive-head">
-      <div class="kicker" style="margin: 0;">Archive · More Shipped Projects</div>
-      <div style="display: flex; gap: 0.4rem;">
-        <button class="sq-btn" id="archPrev" aria-label="Scroll archive left">←</button>
-        <button class="sq-btn" id="archNext" aria-label="Scroll archive right">→</button>
-      </div>
-    </div>
-
-    <div class="archive-track" id="archiveTrack">
-      <article class="arch-card">
-        <div>
-          <div class="lead-dateline"><span>NEXT.JS 16 · VERCEL</span></div>
-          <h4>Aurasy Travel &amp; Tours</h4>
-        </div>
-        <p class="mono-copy">Responsive editorial travel agency web platform built with Next.js 16, React 19, TypeScript, and Tailwind CSS 4 with transparent RM pricing and WCAG-AA contrast.</p>
-        <div><a href="https://aurasy-travel.vercel.app" target="_blank" rel="noopener" class="ed-btn"><span>Visit Live Site</span><span class="ic">↗</span></a></div>
-      </article>
-
-      <article class="arch-card">
-        <div>
-          <div class="lead-dateline"><span>HTML5 / JS · VERCEL</span></div>
-          <h4>Rantau UK Community Portal</h4>
-        </div>
-        <p class="mono-copy">Concept Malaysian diaspora network portal across Britain with dark/light theming, custom typography, and zero framework overhead.</p>
-        <div><a href="https://rantau-uk-web26-steel.vercel.app" target="_blank" rel="noopener" class="ed-btn"><span>Visit Live Site</span><span class="ic">↗</span></a></div>
-      </article>
-
-      <article class="arch-card">
-        <div>
-          <div class="lead-dateline"><span>C++17 · HTML5 / SVG</span></div>
-          <h4>Algorithm Analysis Visualizer</h4>
-        </div>
-        <p class="mono-copy">Greedy (Prim's, Kruskal's with Union-Find) and Dynamic Programming (Coin Change, Fibonacci) C++17 benchmarks paired with an interactive browser visualizer.</p>
-        <div><a href="https://github.com/adrysaiful/algo-analysis-visualizer" target="_blank" rel="noopener" class="ed-btn"><span>View on GitHub</span><span class="ic">↗</span></a></div>
-      </article>
-
-      <article class="arch-card">
-        <div>
-          <div class="lead-dateline"><span>PHP · MYSQL</span></div>
-          <h4>FairShare Expense Splitter</h4>
-        </div>
-        <p class="mono-copy">Lightweight Splitwise-style group expense sharing web app with user accounts, equal splits, automatic per-group balance calculations, and settlements.</p>
-        <div><a href="https://www.linkedin.com/in/adrysaiful/details/projects/" target="_blank" rel="noopener" class="ed-btn"><span>Project Details</span><span class="ic">↗</span></a></div>
-      </article>
-
-      <article class="arch-card">
-        <div>
-          <div class="lead-dateline"><span>C# · SQL SERVER</span></div>
-          <h4>MatchaMatchalahCafe POS</h4>
-        </div>
-        <p class="mono-copy">Event-driven C# Windows Forms cafe ordering &amp; admin desktop system integrated with SQL Server for menu management, ordering, and customer feedback.</p>
-        <div><a href="https://www.linkedin.com/in/adrysaiful/details/projects/" target="_blank" rel="noopener" class="ed-btn"><span>Project Details</span><span class="ic">↗</span></a></div>
-      </article>
-
-      <article class="arch-card">
-        <div>
-          <div class="lead-dateline"><span>PYTHON · DATA SCIENCE</span></div>
-          <h4>Tesla Sales Revenue Capstone</h4>
-        </div>
-        <p class="mono-copy">Led a 2-person Data Science capstone analysing Kaggle Tesla sales data through EDA, modelling, and evaluation to forecast revenue drivers.</p>
-        <div><a href="https://www.linkedin.com/in/adrysaiful/details/projects/" target="_blank" rel="noopener" class="ed-btn"><span>Project Details</span><span class="ic">↗</span></a></div>
-      </article>
-    </div>
-
-    <div class="sec-foot">
-      <span>P. 3</span>
-      <span>Selected Work</span>
-    </div>
-  </section>
-
-  <!-- 04 · FEATURED BUILDS (STICKY INDEX + VISUAL SHOWCASE) -->
-  <section id="builds" class="page-sec wrap">
-    <div class="sec-head">
-      <span class="sec-num">04</span>
-      <h2 class="sec-title">Featured Builds</h2>
-      <span class="sec-dots"></span>
-      <span class="sec-meta">P. 10</span>
-    </div>
-
-    <div class="builds-layout">
-      <aside class="sticky-index" aria-label="Featured builds index">
-        <a href="#build-litpod" class="active">— LitPod Android App</a>
-        <a href="#build-ailead">– AI Lead Responder</a>
-      </aside>
-
-      <div>
-        <!-- Build 1: LitPod -->
-        <article id="build-litpod" class="build-row">
-          <div>
-            <div class="lead-dateline">
-              <span>KOTLIN · MATERIAL 3 · MVVM</span>
-              <span class="cat-pills"><span class="cat-pill">Android</span></span>
-            </div>
-            <h3 class="build-title">LitPod</h3>
-            <p class="build-sub">Smart study pod &amp; Open Library reservation system for UTeM.</p>
-            <p class="prose">
-              Built for BITP 3453 Mobile Application Development, LitPod goes beyond static screens: five Material Design 3 activities with adaptive Light and Dark reading themes, three Room database tables with slot double-booking prevention, Retrofit 2 + OkHttp integration against the Open Library REST API with offline campus fallback, and a WorkManager background worker that audits reservations and posts daily alerts.
-            </p>
-            <div class="btn-row">
-              <a href="https://github.com/adrysaiful/litpod-android" target="_blank" rel="noopener" class="ed-btn">
-                <span>Source on GitHub</span><span class="ic">↗</span>
-              </a>
-            </div>
-          </div>
-          <div class="media-double">
-            <div class="phone-pair">
-              <img src="assets/litpod_light.png" alt="LitPod Light Mode" loading="lazy" />
-              <img src="assets/litpod_dark.png" alt="LitPod Dark Mode" loading="lazy" />
-            </div>
-          </div>
-        </article>
-
-        <!-- Build 2: AI Lead Responder -->
-        <article id="build-ailead" class="build-row">
-          <div>
-            <div class="lead-dateline">
-              <span>NODE.JS · N8N · APPS SCRIPT</span>
-              <span class="cat-pills"><span class="cat-pill">Automation</span></span>
-            </div>
-            <h3 class="build-title">AI Lead Responder</h3>
-            <p class="build-sub">Zero-dependency lead scoring, spam filtering &amp; instant follow-up kit.</p>
-            <p class="prose">
-              Designed to run at $0 upfront cost, AI Lead Responder captures inbound leads via webhook, classifies them as HOT, WARM, or COLD, and drafts personalized SMS and email responses using Google Gemini Free Tier, Groq, local Ollama, OpenAI, or Anthropic — bundled with a 1-line embeddable website quote widget, an importable n8n workflow, and a Google Forms + Gmail Apps Script.
-            </p>
-            <div class="btn-row">
-              <a href="https://github.com/adrysaiful/ai-lead-responder" target="_blank" rel="noopener" class="ed-btn">
-                <span>Source on GitHub</span><span class="ic">↗</span>
-              </a>
-            </div>
-          </div>
-          <div class="media-double">
-            <img src="assets/ai_lead.jpg" alt="AI Lead Responder Overview" loading="lazy" />
-          </div>
-        </article>
-      </div>
-    </div>
-
-    <div class="sec-foot">
-      <span>P. 10</span>
-      <span>Featured Builds</span>
-    </div>
-  </section>
-
-  <!-- 05 · CREDENTIALS & EDUCATION (2-COL NEWSPAPER LAYOUT) -->
-  <section id="credentials" class="page-sec wrap">
-    <div class="sec-head">
-      <span class="sec-num">05</span>
-      <h2 class="sec-title">Credentials</h2>
-      <span class="sec-dots"></span>
-      <span class="sec-meta">P. 14</span>
-    </div>
-
-    <div class="kicker">Education &amp; Certifications</div>
-
-    <article class="press-row">
-      <div>
-        <h3 class="press-outlet">UTeM FTMK</h3>
-        <div class="lead-dateline"><span>MELAKA · 2023 – PRESENT</span></div>
-        <div class="cat-pills" style="margin-left:0;">
-          <span class="cat-pill">Honours</span>
-          <span class="cat-pill">Bronze 2026</span>
-        </div>
-      </div>
-      <div>
-        <h4 class="press-headline">From Diploma in Computer Science to Software Development (Hons)</h4>
-        <div class="news-cols">
-          <p>
-            Graduated with a Diploma in Computer Science (2023–2026) from Fakulti Teknologi Maklumat dan Komunikasi (FTMK), Universiti Teknikal Malaysia Melaka, earning the Bronze Award at the Showcase Projek Diploma Innovation Competition 2026 for JobGo.
-          </p>
-          <p>
-            Currently pursuing the Bachelor of Computer Science (Software Development) with Honours (2026–Present), shipping production web platforms, Kotlin &amp; Flutter mobile apps, Oracle PL/SQL databases, and formal 36-page Software Engineering SRS documentation.
-          </p>
-        </div>
-        <a href="https://www.linkedin.com/in/adrysaiful/" target="_blank" rel="noopener" class="ed-btn">
-          <span>Full Profile on LinkedIn</span><span class="ic">↗</span>
-        </a>
-      </div>
-    </article>
-
-    <article class="press-row" style="border-bottom: none;">
-      <div>
-        <h3 class="press-outlet">DataCamp</h3>
-        <div class="lead-dateline"><span>NOV – DEC 2025</span></div>
-        <div class="cat-pills" style="margin-left:0;">
-          <span class="cat-pill">Python</span>
-          <span class="cat-pill">ML &amp; BI</span>
-        </div>
-      </div>
-      <div>
-        <h4 class="press-headline">Six Verified Certifications in Python, Machine Learning &amp; Power BI</h4>
-        <div class="news-cols">
-          <p>
-            Completed Cleaning Data in Python (#44204731), Exploratory Data Analysis in Python (#44210241), and Understanding Machine Learning (#44775038) in November 2025.
-          </p>
-          <p>
-            Followed by Preprocessing for Machine Learning in Python (#44775090), End-to-End Machine Learning (#44902757), and Introduction to Power BI (#45030223) in December 2025 — applied directly to the Tesla Sales Revenue Prediction capstone.
-          </p>
-        </div>
-        <a href="https://www.linkedin.com/in/adrysaiful/details/certifications/" target="_blank" rel="noopener" class="ed-btn">
-          <span>Verify Certifications</span><span class="ic">↗</span>
-        </a>
-      </div>
-    </article>
-
-    <div class="sec-foot">
-      <span>P. 14</span>
-      <span>Credentials</span>
-    </div>
-  </section>
-
-  <!-- BACK-PAGE DARK MASTHEAD FOOTER -->
-  <div class="continued wrap">Continued on the back page.</div>
+  <!-- STICKY BACK-PAGE DARK MASTHEAD FOOTER -->
   <footer class="back-footer">
     <div class="wrap bf-grid">
       <div class="bf-photo">
@@ -1156,10 +1239,34 @@
     </div>
   </footer>
 
+  <!-- LENIS SMOOTH SCROLL CDN -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script>
-    // Preloader lift
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Split Masthead letters for letterpress baseline reveal
+    const mh = document.getElementById('mastheadText');
+    if (mh && !reducedMotion) {
+      const txt = mh.textContent;
+      mh.innerHTML = [...txt].map((ch, i) =>
+        ch === ' '
+          ? '&nbsp;'
+          : `<span class="char-mask"><span class="char" style="transition-delay:${(i * 34)}ms">${ch}</span></span>`
+      ).join('');
+    }
+
+    // Preloader lift -> trigger hero entrance
     window.addEventListener('load', () => {
-      setTimeout(() => document.getElementById('preloader').classList.add('gone'), 520);
+      const pre = document.getElementById('preloader');
+      if (reducedMotion) {
+        pre.classList.add('gone');
+        document.body.classList.add('entered');
+        return;
+      }
+      setTimeout(() => {
+        pre.classList.add('gone');
+        requestAnimationFrame(() => document.body.classList.add('entered'));
+      }, 420);
     });
 
     // Live newspaper dateline
@@ -1170,7 +1277,114 @@
     document.getElementById('dlDate').textContent = months[now.getMonth()] + ' ' + now.getDate();
     document.getElementById('dlYear').textContent = now.getFullYear();
 
-    // Supplement Menu Drawer
+    // 2. Lenis 60/120fps Inertial Smooth Scroll
+    let lenis = null;
+    if (!reducedMotion && typeof window.Lenis === 'function') {
+      lenis = new window.Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        touchMultiplier: 1.5
+      });
+    }
+
+    // Smooth anchor links
+    document.querySelectorAll('a[data-scroll]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (!href || !href.startsWith('#')) return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        if (lenis) lenis.scrollTo(target, { offset: -56 });
+        else target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // 3. IntersectionObserver for GPU reveals, hairline draw-ins, and curtain wipes
+    const observeEls = document.querySelectorAll('[data-observe]');
+    if (reducedMotion) {
+      observeEls.forEach(el => el.classList.add('in'));
+    } else {
+      const revObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            revObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      observeEls.forEach(el => revObs.observe(el));
+    }
+
+    // 4. Unified 60fps rAF Loop: Lenis + Reading Progress + Parallax + Ink Cursor
+    const progressBar = document.getElementById('readProgress');
+    const parallaxEls = [...document.querySelectorAll('[data-parallax]')];
+    const cursorEl = document.getElementById('inkCursor');
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    let mx = -100, my = -100, cx = -100, cy = -100, cursorMoved = false;
+    if (finePointer && !reducedMotion) {
+      window.addEventListener('pointermove', (e) => {
+        mx = e.clientX; my = e.clientY;
+        if (!cursorMoved) { cx = mx; cy = my; cursorMoved = true; cursorEl.classList.add('visible'); }
+      }, { passive: true });
+      document.addEventListener('pointerleave', () => cursorEl.classList.remove('visible'));
+      document.querySelectorAll('a, button, .redacted').forEach(el => {
+        el.addEventListener('pointerenter', () => cursorEl.classList.add('hovering'));
+        el.addEventListener('pointerleave', () => cursorEl.classList.remove('hovering'));
+      });
+    }
+
+    function tick(time) {
+      if (lenis) lenis.raf(time);
+
+      // Reading progress hairline (GPU scaleX)
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const p = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+      progressBar.style.transform = `scaleX(${p.toFixed(4)})`;
+
+      // Subtle GPU parallax on editorial media frames
+      if (!reducedMotion && window.innerWidth > 960) {
+        const vh = window.innerHeight;
+        for (const el of parallaxEls) {
+          const rect = el.getBoundingClientRect();
+          if (rect.bottom > -80 && rect.top < vh + 80) {
+            const amp = parseFloat(el.dataset.parallax) || 14;
+            const norm = ((rect.top + rect.height * 0.5) / vh) - 0.5;
+            el.style.transform = `translate3d(0, ${(norm * -amp * 2).toFixed(2)}px, 0)`;
+          }
+        }
+      }
+
+      // Smooth editorial ink cursor
+      if (finePointer && !reducedMotion && cursorMoved) {
+        cx += (mx - cx) * 0.22;
+        cy += (my - cy) * 0.22;
+        const half = cursorEl.classList.contains('hovering') ? 17 : 5;
+        cursorEl.style.transform = `translate3d(${(cx - half).toFixed(2)}px, ${(cy - half).toFixed(2)}px, 0)`;
+      }
+
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    // 5. Magnetic Pull on Split Buttons & Square Controls
+    if (finePointer && !reducedMotion) {
+      document.querySelectorAll('.magnetic').forEach(btn => {
+        btn.addEventListener('pointermove', (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;
+          const dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
+          btn.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+        });
+        btn.addEventListener('pointerleave', () => {
+          btn.style.transform = 'translate3d(0, 0, 0)';
+        });
+      });
+    }
+
+    // 6. Supplement Menu Drawer & Theme Toggle
     const drawer = document.getElementById('menuDrawer');
     const scrim = document.getElementById('menuScrim');
     const openBtn = document.getElementById('openMenu');
@@ -1180,6 +1394,7 @@
       drawer.classList.toggle('open', open);
       scrim.classList.toggle('open', open);
       openBtn.setAttribute('aria-expanded', String(open));
+      if (lenis) open ? lenis.stop() : lenis.start();
     }
     openBtn.addEventListener('click', () => setMenu(true));
     closeBtn.addEventListener('click', () => setMenu(false));
@@ -1187,7 +1402,6 @@
     document.querySelectorAll('.md-nav').forEach(a => a.addEventListener('click', () => setMenu(false)));
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
-    // Light / Dark Newsprint Theme Toggle
     const themeToggle = document.getElementById('themeToggle');
     const themeIcon = document.getElementById('themeIcon');
     themeToggle.addEventListener('click', () => {
@@ -1195,7 +1409,7 @@
       themeIcon.textContent = dark ? '☀' : '☾';
     });
 
-    // Archive 3-col horizontal pagination
+    // 7. Archive 3-Column Pagination + Click-and-Drag Scroll
     const track = document.getElementById('archiveTrack');
     document.getElementById('archPrev').addEventListener('click', () => {
       track.scrollBy({ left: -track.clientWidth * 0.66, behavior: 'smooth' });
@@ -1204,16 +1418,29 @@
       track.scrollBy({ left: track.clientWidth * 0.66, behavior: 'smooth' });
     });
 
+    let isDown = false, startX = 0, scrollStart = 0;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('a, button')) return;
+      isDown = true; startX = e.pageX; scrollStart = track.scrollLeft;
+      track.classList.add('dragging');
+    });
+    window.addEventListener('pointerup', () => { isDown = false; track.classList.remove('dragging'); });
+    track.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      track.scrollLeft = scrollStart - (e.pageX - startX) * 1.2;
+    });
+
     // Sticky index active state
     const idxLinks = document.querySelectorAll('.sticky-index a');
-    const observer = new IntersectionObserver((entries) => {
+    const idxObs = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           idxLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
         }
       });
     }, { rootMargin: '-35% 0px -50% 0px' });
-    document.querySelectorAll('.build-row').forEach(el => observer.observe(el));
+    document.querySelectorAll('.build-row').forEach(el => idxObs.observe(el));
   </script>
 </body>
 </html>
