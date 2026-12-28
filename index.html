@@ -87,32 +87,6 @@
       will-change: transform;
     }
 
-    /* ================= EDITORIAL INK CURSOR ================= */
-    #inkCursor {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--color-on-main);
-      border: 1.5px solid var(--color-on-main);
-      pointer-events: none;
-      z-index: 200;
-      opacity: 0;
-      will-change: transform;
-      transition: width 0.22s var(--ease-out-expo), height 0.22s var(--ease-out-expo), background-color 0.2s ease, border-color 0.2s ease, opacity 0.25s ease;
-    }
-    #inkCursor.visible { opacity: 0.85; }
-    #inkCursor.hovering {
-      width: 34px;
-      height: 34px;
-      background: rgba(200, 127, 77, 0.14);
-      border-color: var(--color-primary);
-      opacity: 1;
-    }
-    @media (hover: none), (pointer: coarse) { #inkCursor { display: none !important; } }
-
     /* ================= PRELOADER CURTAIN ================= */
     #preloader {
       position: fixed;
@@ -925,7 +899,7 @@
 
     /* ================= REDUCED MOTION ================= */
     @media (prefers-reduced-motion: reduce) {
-      #preloader, #inkCursor { display: none !important; }
+      #preloader { display: none !important; }
       .char, .hero-enter, .reveal, .sec-head::after, .dateline::before, .dateline::after, .curtain::after, .curtain img {
         transition: none !important;
         transform: none !important;
@@ -950,9 +924,6 @@
 
   <!-- TERRACOTTA READING PROGRESS HAIRLINE -->
   <div id="readProgress" aria-hidden="true"></div>
-
-  <!-- EDITORIAL INK CURSOR -->
-  <div id="inkCursor" aria-hidden="true"></div>
 
   <!-- PRELOADER -->
   <div id="preloader" aria-hidden="true">
@@ -1623,24 +1594,10 @@
       observeEls.forEach(el => revObs.observe(el));
     }
 
-    // 4. Unified 60fps rAF Loop: Lenis + Reading Progress + Parallax + Ink Cursor
+    // 4. Unified 60fps rAF Loop: Lenis + Reading Progress + Parallax
     const progressBar = document.getElementById('readProgress');
     const parallaxEls = [...document.querySelectorAll('[data-parallax]')];
-    const cursorEl = document.getElementById('inkCursor');
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-    let mx = -100, my = -100, cx = -100, cy = -100, cursorMoved = false;
-    if (finePointer && !reducedMotion) {
-      window.addEventListener('pointermove', (e) => {
-        mx = e.clientX; my = e.clientY;
-        if (!cursorMoved) { cx = mx; cy = my; cursorMoved = true; cursorEl.classList.add('visible'); }
-      }, { passive: true });
-      document.addEventListener('pointerleave', () => cursorEl.classList.remove('visible'));
-      document.querySelectorAll('a, button, .redacted').forEach(el => {
-        el.addEventListener('pointerenter', () => cursorEl.classList.add('hovering'));
-        el.addEventListener('pointerleave', () => cursorEl.classList.remove('hovering'));
-      });
-    }
 
     function tick(time) {
       if (lenis) lenis.raf(time);
@@ -1661,14 +1618,6 @@
             el.style.transform = `translate3d(0, ${(norm * -amp * 2).toFixed(2)}px, 0)`;
           }
         }
-      }
-
-      // Smooth editorial ink cursor
-      if (finePointer && !reducedMotion && cursorMoved) {
-        cx += (mx - cx) * 0.22;
-        cy += (my - cy) * 0.22;
-        const half = cursorEl.classList.contains('hovering') ? 17 : 5;
-        cursorEl.style.transform = `translate3d(${(cx - half).toFixed(2)}px, ${(cy - half).toFixed(2)}px, 0)`;
       }
 
       requestAnimationFrame(tick);
