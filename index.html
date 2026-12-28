@@ -169,8 +169,29 @@
     }
     .h-left { display: flex; flex-direction: column; color: var(--color-on-main); }
     .h-left span:last-child { color: var(--color-medium); }
+    .h-center {
+      overflow: hidden;
+      height: 1.25rem;
+      display: flex;
+      align-items: center;
+      color: var(--color-medium);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.72rem;
+    }
+    .h-ticker {
+      display: inline-block;
+      transition: transform 0.28s var(--ease-out-expo), opacity 0.22s ease;
+    }
+    .h-ticker.swap { transform: translate3d(0, -10px, 0); opacity: 0; }
     .h-right { display: flex; align-items: center; gap: 0.9rem; }
     .h-name { font-weight: 700; }
+    @media (max-width: 720px) { .h-center { display: none; } }
+
+    /* Circular View Transition for Light/Dark Newsprint */
+    ::view-transition-old(root),
+    ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+    ::view-transition-new(root) { z-index: 999; }
 
     .sq-btn {
       width: 2.15rem;
@@ -237,6 +258,17 @@
     .md-title { font-family: var(--font-display); font-size: clamp(3rem, 7vw, 4.5rem); line-height: 0.85; text-transform: uppercase; margin-bottom: 0.5rem; }
     .md-sub { font-family: var(--font-meta); font-size: 0.75rem; text-transform: uppercase; color: var(--color-medium); padding-bottom: 0.9rem; border-bottom: 1px solid var(--color-medium-lighten); margin-bottom: 1rem; }
     .md-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.4rem; }
+    .md-list li {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      transition: opacity 0.28s ease, transform 0.34s var(--ease-out-expo);
+    }
+    #menuDrawer.open .md-list li { opacity: 1; transform: translate3d(0, 0, 0); }
+    #menuDrawer.open .md-list li:nth-child(1) { transition-delay: 40ms; }
+    #menuDrawer.open .md-list li:nth-child(2) { transition-delay: 70ms; }
+    #menuDrawer.open .md-list li:nth-child(3) { transition-delay: 100ms; }
+    #menuDrawer.open .md-list li:nth-child(4) { transition-delay: 130ms; }
+    #menuDrawer.open .md-list li:nth-child(5) { transition-delay: 160ms; }
     .md-list a {
       display: flex;
       align-items: baseline;
@@ -247,8 +279,9 @@
       transition: color 0.18s ease, transform 0.22s var(--ease-out-expo);
     }
     .md-list a:hover { color: var(--color-primary); transform: translate3d(4px, 0, 0); }
+    .md-list a:hover .md-dots { border-bottom-color: var(--color-primary); }
     .md-num, .md-pg { font-family: var(--font-meta); font-size: 0.75rem; color: var(--color-medium); flex-shrink: 0; }
-    .md-dots { flex: 1; border-bottom: 1px dotted var(--color-medium-lighten); transform: translateY(-4px); }
+    .md-dots { flex: 1; border-bottom: 1px dotted var(--color-medium-lighten); transform: translateY(-4px); transition: border-color 0.2s ease; }
     .md-socials {
       display: flex;
       flex-direction: column;
@@ -681,8 +714,77 @@
       background: var(--color-neutral);
       will-change: transform;
     }
-    .media-double img { width: 100%; display: block; }
+    .media-double img { width: 100%; display: block; cursor: zoom-in; }
     .phone-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+
+    /* Click-to-Zoom Editorial Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(25, 22, 18, 0.86);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 4vw, 3rem);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      cursor: zoom-out;
+      transition: opacity 0.26s ease, visibility 0.26s;
+    }
+    #lightbox.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .lb-frame {
+      max-width: min(92vw, 1080px);
+      max-height: 88svh;
+      border: 3px double var(--color-neutral);
+      background: var(--color-neutral);
+      padding: 0.5rem;
+      transform: scale(0.94);
+      transition: transform 0.32s var(--ease-out-expo);
+      position: relative;
+    }
+    #lightbox.open .lb-frame { transform: scale(1); }
+    .lb-frame img { max-width: 100%; max-height: calc(88svh - 1.2rem); display: block; object-fit: contain; }
+
+    /* Quiet Floating Back-to-Top Button */
+    #backTop {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 70;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.25s ease, transform 0.3s var(--ease-out-expo), visibility 0.25s, color 0.2s, border-color 0.2s;
+    }
+    #backTop.show { opacity: 1; visibility: visible; transform: translate3d(0, 0, 0); }
+
+    /* Copy Email Inline Feedback */
+    .copy-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      transition: color 0.18s ease;
+    }
+    .copy-email:hover { color: var(--color-primary); }
+    .copy-badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.1rem 0.4rem;
+      border: 1px solid currentColor;
+      opacity: 0.8;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .copy-email.copied .copy-badge {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #f0e8dd;
+      opacity: 1;
+    }
 
     /* ================= 05 · CREDENTIALS ================= */
     .press-row {
@@ -742,7 +844,8 @@
     .bf-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-family: var(--font-meta); font-size: 0.88rem; margin-bottom: 1.75rem; }
     .bf-links a { display: flex; align-items: baseline; gap: 0.75rem; transition: color 0.18s, transform 0.22s var(--ease-out-expo); }
     .bf-links a:hover { color: var(--color-primary); transform: translate3d(4px, 0, 0); }
-    .bf-dots { flex: 1; border-bottom: 1px dotted rgba(217, 208, 196, 0.45); transform: translateY(-4px); }
+    .bf-links a:hover .bf-dots { border-bottom-color: var(--color-primary); }
+    .bf-dots { flex: 1; border-bottom: 1px dotted rgba(217, 208, 196, 0.45); transform: translateY(-4px); transition: border-color 0.2s ease; }
     .bf-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-family: var(--font-meta); font-size: 0.8rem; opacity: 0.8; }
     .bf-credit { margin-top: 1.25rem; text-align: right; font-family: var(--font-meta); font-size: 0.72rem; opacity: 0.65; }
 
@@ -789,6 +892,9 @@
       <div class="h-left">
         <span>Edition v2.0.0</span>
         <span>Malaysia</span>
+      </div>
+      <div class="h-center" aria-live="polite">
+        <span class="h-ticker" id="secTicker">P. 1 · Manifesto</span>
       </div>
       <div class="h-right">
         <a href="#home" class="h-name" data-scroll>Adry Saiful Adam</a>
@@ -1230,7 +1336,10 @@
         </div>
         <div>
           <div class="bf-bottom">
-            <a href="mailto:adrysaiful123@gmail.com">adrysaiful123@gmail.com</a>
+            <button type="button" class="copy-email" data-copy="adrysaiful123@gmail.com" title="Click to copy email">
+              <span>adrysaiful123@gmail.com</span>
+              <span class="copy-badge">Copy</span>
+            </button>
             <span>Adry Saiful Adam © 2026</span>
           </div>
           <div class="bf-credit">Software Development (Hons) · UTeM · Malaysia</div>
@@ -1238,6 +1347,18 @@
       </div>
     </div>
   </footer>
+
+  <!-- EDITORIAL IMAGE LIGHTBOX -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+    <div class="lb-frame">
+      <img id="lbImg" src="" alt="" />
+    </div>
+  </div>
+
+  <!-- FLOATING BACK TO TOP -->
+  <button class="sq-btn magnetic" id="backTop" aria-label="Back to top" title="Back to top">
+    <span>↑</span>
+  </button>
 
   <!-- LENIS SMOOTH SCROLL CDN -->
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -1404,9 +1525,97 @@
 
     const themeToggle = document.getElementById('themeToggle');
     const themeIcon = document.getElementById('themeIcon');
-    themeToggle.addEventListener('click', () => {
-      const dark = document.documentElement.classList.toggle('dark');
-      themeIcon.textContent = dark ? '☀' : '☾';
+    themeToggle.addEventListener('click', (e) => {
+      const applyTheme = () => {
+        const dark = document.documentElement.classList.toggle('dark');
+        themeIcon.textContent = dark ? '☀' : '☾';
+      };
+      if (reducedMotion || !document.startViewTransition) {
+        applyTheme();
+        return;
+      }
+      const r = themeToggle.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      const endRadius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const vt = document.startViewTransition(applyTheme);
+      vt.ready.then(() => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
+          { duration: 480, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      }).catch(() => {});
+    });
+
+    // 8. 1-Click Copy Email Micro-Feedback
+    document.querySelectorAll('.copy-email').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const val = btn.dataset.copy;
+        try { await navigator.clipboard.writeText(val); } catch {}
+        const badge = btn.querySelector('.copy-badge');
+        btn.classList.add('copied');
+        if (badge) badge.textContent = 'Copied ✓';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          if (badge) badge.textContent = 'Copy';
+        }, 2000);
+      });
+    });
+
+    // 9. Live Scroll-Spy Section Ticker in Header
+    const secTicker = document.getElementById('secTicker');
+    const secLabels = {
+      home: 'P. 1 · Manifesto',
+      about: 'P. 2 · About',
+      work: 'P. 3 · Selected Work',
+      builds: 'P. 10 · Featured Builds',
+      credentials: 'P. 14 · Credentials'
+    };
+    let currentSec = 'home';
+    const secObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && secLabels[entry.target.id] && entry.target.id !== currentSec) {
+          currentSec = entry.target.id;
+          secTicker.classList.add('swap');
+          setTimeout(() => {
+            secTicker.textContent = secLabels[currentSec];
+            secTicker.classList.remove('swap');
+          }, 160);
+        }
+      });
+    }, { rootMargin: '-30% 0px -55% 0px' });
+    Object.keys(secLabels).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) secObs.observe(el);
+    });
+
+    // 10. Click-to-Zoom Editorial Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    document.querySelectorAll('.media-double img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lightbox.classList.add('open');
+        if (lenis) lenis.stop();
+      });
+    });
+    function closeLightbox() {
+      if (!lightbox.classList.contains('open')) return;
+      lightbox.classList.remove('open');
+      if (lenis) lenis.start();
+    }
+    lightbox.addEventListener('click', closeLightbox);
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    // 11. Floating Back-to-Top Button
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      backTop.classList.toggle('show', window.scrollY > 420);
+    }, { passive: true });
+    backTop.addEventListener('click', () => {
+      if (lenis) lenis.scrollTo(0);
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     // 7. Archive 3-Column Pagination + Click-and-Drag Scroll
